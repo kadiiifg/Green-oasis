@@ -1,28 +1,34 @@
-package edu.ezip.ing1.pds.backend.database;
 
-package greenoasis.db;
+package edu.ezip.ing1.pds.backend.database;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-public class CreateSensor {
+public class Create {
 
-    // Création d’un capteur (INSERT)
-    public void createSensor(String name, double value) {
-        String sql = "INSERT INTO sensors (name, value) VALUES (?, ?)";
+    private Create() {
+    }
 
-        try (Connection conn = DatabaseConnection.getConnection();
+    public static void insertPlant(String name, String species) {
+        String sql = "INSERT INTO plants (name, species) VALUES (?, ?)";
+
+        try (Connection conn = edu.ezip.ing1.pds.backend.database.Connection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, name);
-            ps.setDouble(2, value);
+            ps.setString(2, species);
 
             int rows = ps.executeUpdate();
-            System.out.println(rows + " capteur créé.");
+            System.out.println(rows + " plante insérée.");
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
     }
+
+    public static Create createCreate() {
+        return new Create();
+    }
 }
+
