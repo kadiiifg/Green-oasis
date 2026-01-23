@@ -1,23 +1,30 @@
 package edu.ezip.ing1.pds.backend.database;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.SQLException;
 
-public class Delete
-{
-    public static void deleteParcelle(int id) {
-        // Mise à jour de la requête SQL pour cibler la table 'parcelles'
-        String sql = "DELETE FROM parcelles WHERE id = ?";
+public class Delete {
 
-        try (Connection conn = Geeks.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+    private Delete() {
+    }
 
-            stmt.setInt(1, id);
-            int rows = stmt.executeUpdate();
+    public static void deletePlantById(int id) {
+        String sql = "DELETE FROM plants WHERE id = ?";
 
-            System.out.println(rows + " parcelle supprimée avec succès.");
+        try (Connection conn = edu.ezip.ing1.pds.backend.database.Connection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
 
-        } catch (Exception e) {
+            ps.setInt(1, id);
+
+            int rows = ps.executeUpdate();
+            System.out.println(rows + " plante supprimée.");
+
+        } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+
+    public static Delete createDelete() {
+        return new Delete();
     }
 }
