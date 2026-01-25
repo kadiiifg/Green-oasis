@@ -1,0 +1,10 @@
+target/
+.m2/
+*.iml
+*.zip
+../../.bash*
+../../.mysql_history
+../../.cache/
+../CAPTEURPROJECT/
+../TP07/
+../prototype-ing1/
