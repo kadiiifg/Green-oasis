@@ -18,7 +18,8 @@ import java.net.Socket;
 import java.util.UUID;
 
 public class ChatService {
-    private final Logger logger = LoggerFactory.getLogger(ChatService.class);
+    private
+    final Logger logger = LoggerFactory.getLogger(ChatService.class);
 
     private final ChatCliConfig chatCliConfig;
     private Socket socket;
