@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Oasis - Chat Web Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 Green Oasis Chat</h1>
+            <p class="subtitle">Interface Web de Navigation</p>
+        </header>
+
+        <div class="connection-status">
+            <span id="status-indicator" class="status-indicator offline"></span>
+            <span id="status-text">Non connecté</span>
+        </div>
+
+        <main class="chat-container">
+            <div class="navigation-panel">
+                <h2>Navigation</h2>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-page="chat">💬 Chat</a></li>
+                        <li><a href="#" class="nav-link" data-page="sensors">📊 Capteurs</a></li>
+                        <li><a href="#" class="nav-link" data-page="settings">⚙️ Paramètres</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">ℹ️ À propos</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="content-area">
+                <!-- Chat Page -->
+                <div id="chat-page" class="page active">
+                    <div class="messages-container" id="messages">
+                        <div class="welcome-message">
+                            <p>Bienvenue dans Green Oasis Chat! 🌿</p>
+                            <p>Connectez-vous au serveur pour commencer à discuter.</p>
+                        </div>
+                    </div>
+
+                    <div class="input-container">
+                        <input type="text" id="message-input" placeholder="Écrivez votre message..." disabled>
+                        <button id="send-btn" disabled>Envoyer</button>
+                    </div>
+                </div>
+
+                <!-- Sensors Page -->
+                <div id="sensors-page" class="page">
+                    <h2>Gestion des Capteurs</h2>
+                    <div class="sensors-grid" id="sensors-list">
+                        <p>Chargement des capteurs...</p>
+                    </div>
+                    <button id="refresh-sensors" class="action-btn">Actualiser les capteurs</button>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings-page" class="page">
+                    <h2>Paramètres de Connexion</h2>
+                    <div class="settings-form">
+                        <div class="form-group">
+                            <label for="server-host">Hôte du serveur:</label>
+                            <input type="text" id="server-host" value="localhost" placeholder="localhost">
+                        </div>
+                        <div class="form-group">
+                            <label for="server-port">Port:</label>
+                            <input type="number" id="server-port" value="8080" placeholder="8080">
+                        </div>
+                        <button id="connect-btn" class="action-btn">Se connecter</button>
+                        <button id="disconnect-btn" class="action-btn" disabled>Se déconnecter</button>
+                    </div>
+                </div>
+
+                <!-- About Page -->
+                <div id="about-page" class="page">
+                    <h2>À propos de Green Oasis</h2>
+                    <div class="about-content">
+                        <p><strong>Green Oasis Chat</strong> est une application de messagerie intelligente développée par EZIP.</p>
+                        <h3>Fonctionnalités:</h3>
+                        <ul>
+                            <li>✅ Chat en temps réel</li>
+                            <li>✅ Gestion des capteurs IoT</li>
+                            <li>✅ Interface web moderne et responsive</li>
+                            <li>✅ Navigation intuitive</li>
+                        </ul>
+                        <h3>Technologies:</h3>
+                        <ul>
+                            <li>Backend: Java avec socket server</li>
+                            <li>Frontend: HTML5, CSS3, JavaScript</li>
+                            <li>Base de données: MariaDB</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
