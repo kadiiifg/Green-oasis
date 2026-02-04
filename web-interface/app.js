@@ -50,8 +50,10 @@ class GreenOasisChat {
         // Update navigation links
         document.querySelectorAll('.nav-link').forEach(link => {
             link.classList.remove('active');
+            if (link.dataset.page === pageName) {
+                link.classList.add('active');
+            }
         });
-        event.target.classList.add('active');
 
         // Update pages
         document.querySelectorAll('.page').forEach(page => {
