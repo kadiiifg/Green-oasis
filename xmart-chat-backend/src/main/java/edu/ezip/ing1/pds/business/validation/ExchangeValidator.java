@@ -37,8 +37,8 @@ public class ExchangeValidator {
         String lowerCaseMessage = message.toLowerCase();
         
         for (String keyword : PROHIBITED_KEYWORDS) {
-            // Recherche de mots complets (pas de correspondances partielles)
-            String regex = "\\b" + Pattern.quote(keyword) + "\\w*\\b";
+            // Recherche de mots complets avec support de la ponctuation
+            String regex = "\\b" + Pattern.quote(keyword) + "(?=\\W|$|\\w*)";
             Pattern pattern = Pattern.compile(regex, Pattern.CASE_INSENSITIVE);
             if (pattern.matcher(lowerCaseMessage).find()) {
                 return true;
@@ -61,7 +61,7 @@ public class ExchangeValidator {
         String lowerCaseMessage = message.toLowerCase();
         
         for (String keyword : PROHIBITED_KEYWORDS) {
-            String regex = "\\b" + Pattern.quote(keyword) + "\\w*\\b";
+            String regex = "\\b" + Pattern.quote(keyword) + "(?=\\W|$|\\w*)";
             Pattern pattern = Pattern.compile(regex, Pattern.CASE_INSENSITIVE);
             if (pattern.matcher(lowerCaseMessage).find()) {
                 return keyword;

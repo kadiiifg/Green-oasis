@@ -275,7 +275,7 @@ class GreenOasisChat {
         const lowerMessage = message.toLowerCase();
         
         return this.prohibitedKeywords.some(keyword => {
-            const regex = new RegExp('\\b' + keyword + '\\w*\\b', 'i');
+            const regex = new RegExp('\\b' + keyword + '(?=\\W|$|\\w*)', 'i');
             return regex.test(lowerMessage);
         });
     }
@@ -285,7 +285,7 @@ class GreenOasisChat {
         const lowerMessage = message.toLowerCase();
         
         for (const keyword of this.prohibitedKeywords) {
-            const regex = new RegExp('\\b' + keyword + '\\w*\\b', 'i');
+            const regex = new RegExp('\\b' + keyword + '(?=\\W|$|\\w*)', 'i');
             if (regex.test(lowerMessage)) {
                 return keyword;
             }

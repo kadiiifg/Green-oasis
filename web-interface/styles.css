@@ -525,3 +525,14 @@ header h1 {
         opacity: 1;
     }
 }
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
