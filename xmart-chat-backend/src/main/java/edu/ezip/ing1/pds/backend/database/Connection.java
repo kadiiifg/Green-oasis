@@ -6,8 +6,8 @@ import java.sql.SQLException;
 public class Connection {
 
     private static final String URL = "jdbc:mysql://localhost:3306/GREEN_OASIS";
-    private static final String USER = "root";          // à adapter si besoin
-    private static final String PASSWORD = "yourpassword"; // mets ton mot de passe MySQL
+    private static final String USER = "toto";          // à adapter si besoin
+    private static final String PASSWORD = "toto"; // mets ton mot de passe MySQL
 
     public static java.sql.Connection getConnection() {
         try {
