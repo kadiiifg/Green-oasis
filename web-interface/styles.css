@@ -390,3 +390,138 @@ header h1 {
 .messages-container::-webkit-scrollbar-thumb:hover {
     background: var(--secondary-color);
 }
+
+/* Policy Page Styles */
+.policy-content {
+    line-height: 1.8;
+}
+
+.warning-banner {
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.02);
+    }
+}
+
+.warning-banner h3 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.warning-banner p {
+    font-size: 1.2em;
+    margin: 0;
+}
+
+.policy-section {
+    background-color: var(--background-color);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.policy-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.4em;
+}
+
+.policy-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.policy-section li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.policy-section li:last-child {
+    border-bottom: none;
+}
+
+.blocked-terms {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.term-badge {
+    background-color: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+    display: inline-block;
+    box-shadow: 0 2px 5px rgba(231, 76, 60, 0.3);
+}
+
+.alert-info {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border-left-color: #3498db;
+}
+
+.alert-info h3 {
+    color: white;
+}
+
+.alert-info p {
+    margin-bottom: 10px;
+}
+
+/* Blocked Message Style */
+.message.blocked {
+    background-color: #fee;
+    border: 2px solid #e74c3c;
+    color: #c0392b;
+    font-weight: 500;
+}
+
+.message.blocked::before {
+    content: "🚫 ";
+    font-size: 1.2em;
+}
+
+/* Warning notification */
+.exchange-warning {
+    position: fixed;
+    top: 100px;
+    right: 20px;
+    background-color: #e74c3c;
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.5);
+    max-width: 400px;
+    z-index: 1000;
+    animation: slideInRight 0.3s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

@@ -7,8 +7,23 @@ class GreenOasisChat {
         this.serverHost = 'localhost';
         this.serverPort = 8080;
         
+        // Liste des termes interdits pour la validation côté client
+        this.prohibitedKeywords = [
+            'échange', 'echang', 'exchange',
+            'transaction', 'transact',
+            'acheter', 'achat', 'buy', 'purchase',
+            'vendre', 'vente', 'sell', 'sale',
+            'payer', 'payment', 'paiement', 'pay',
+            'argent', 'money', 'euro', 'dollar',
+            'trade', 'trading', 'trader',
+            'commerce', 'commercial',
+            'prix', 'price', 'cost', 'coût',
+            'offre', 'offer', 'deal'
+        ];
+        
         this.initializeEventListeners();
         this.loadSettings();
+        this.showPolicyWarning();
     }
 
     initializeEventListeners() {
@@ -137,6 +152,15 @@ class GreenOasisChat {
             return;
         }
 
+        // Vérifier si le message contient des termes interdits
+        if (this.containsProhibitedTerms(message)) {
+            const term = this.getProhibitedTerm(message);
+            this.showExchangeWarning(term);
+            this.addBlockedMessage(message);
+            input.value = '';
+            return;
+        }
+
         // Display sent message
         this.addMessage(message, 'sent');
 
@@ -243,6 +267,84 @@ class GreenOasisChat {
                 sensorsContainer.appendChild(card);
             });
         }, 800);
+    }
+
+    // Validation des échanges interdits
+    containsProhibitedTerms(message) {
+        if (!message) return false;
+        const lowerMessage = message.toLowerCase();
+        
+        return this.prohibitedKeywords.some(keyword => {
+            const regex = new RegExp('\\b' + keyword + '\\w*\\b', 'i');
+            return regex.test(lowerMessage);
+        });
+    }
+
+    getProhibitedTerm(message) {
+        if (!message) return null;
+        const lowerMessage = message.toLowerCase();
+        
+        for (const keyword of this.prohibitedKeywords) {
+            const regex = new RegExp('\\b' + keyword + '\\w*\\b', 'i');
+            if (regex.test(lowerMessage)) {
+                return keyword;
+            }
+        }
+        return null;
+    }
+
+    showExchangeWarning(term) {
+        // Créer une notification d'avertissement
+        const warning = document.createElement('div');
+        warning.className = 'exchange-warning';
+        warning.innerHTML = `
+            <h3>🚫 Message Bloqué !</h3>
+            <p><strong>Il est interdit de faire des échanges.</strong></p>
+            <p>Votre message contient le terme interdit : <strong>"${term}"</strong></p>
+            <p>Consultez la page "Politique" pour plus d'informations.</p>
+        `;
+        
+        document.body.appendChild(warning);
+        
+        // Retirer l'avertissement après 5 secondes
+        setTimeout(() => {
+            warning.style.animation = 'slideOutRight 0.3s ease';
+            setTimeout(() => warning.remove(), 300);
+        }, 5000);
+    }
+
+    addBlockedMessage(message) {
+        const messagesContainer = document.getElementById('messages');
+        
+        const messageDiv = document.createElement('div');
+        messageDiv.className = 'message blocked';
+        
+        const textDiv = document.createElement('div');
+        textDiv.textContent = `Message bloqué : "${message}"`;
+        
+        const warningDiv = document.createElement('div');
+        warningDiv.style.fontSize = '0.9em';
+        warningDiv.style.marginTop = '8px';
+        warningDiv.textContent = 'Ce message contient des termes interdits liés aux échanges.';
+        
+        const timeDiv = document.createElement('div');
+        timeDiv.className = 'message-time';
+        timeDiv.textContent = new Date().toLocaleTimeString('fr-FR');
+        
+        messageDiv.appendChild(textDiv);
+        messageDiv.appendChild(warningDiv);
+        messageDiv.appendChild(timeDiv);
+        messagesContainer.appendChild(messageDiv);
+
+        // Scroll to bottom
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    showPolicyWarning() {
+        // Afficher un avertissement au démarrage
+        setTimeout(() => {
+            this.addSystemMessage('⚠️ RAPPEL : Les échanges sont strictement interdits sur cette plateforme. Consultez la page "Politique" pour plus d\'informations.');
+        }, 2000);
     }
 
     loadSettings() {
