@@ -10,17 +10,20 @@ public class Delete {
 
     public static void deletePlantById(int id) {
         String sql = "DELETE FROM plants WHERE id = ?";
-
-        try (Connection conn = edu.ezip.ing1.pds.backend.database.Connection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-
+        Connection conn = null;
+        try {
+            conn = DataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
             ps.setInt(1, id);
-
             int rows = ps.executeUpdate();
             System.out.println(rows + " plante supprimée.");
-
+            ps.close();
         } catch (SQLException e) {
             e.printStackTrace();
+        } finally {
+            if (conn != null) {
+                DataSource.releaseConnection(conn);
+            }
         }
     }
 
