@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Green Oasis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background-color: #f0f0f0;
+    }
+
+    h1 { color: #2e7d32; }
+    p  { color: #555; }
+
+    .status {
+      margin: 10px 0 30px 0;
+      font-weight: bold;
+    }
+
+    button {
+      width: 150px;
+      height: 60px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+    button:hover { background-color: #1b5e20; }
+
+    .page { display: none; margin-top: 30px; }
+    .page.active { display: block; }
+
+    .back {
+      background-color: #888;
+      width: 100px;
+      height: 40px;
+      font-size: 14px;
+    }
+    .back:hover { background-color: #555; }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE ACCUEIL -->
+  <div class="page active" id="home">
+    <h1>Green Oasis</h1>
+    <p>SIRIUS ING1 — Gestion du jardin connecté</p>
+
+    <p class="status">
+      Statut backend :
+      <span id="status-text" style="color: red;">Déconnecté</span>
+    </p>
+
+    <button onclick="goTo('parcelle')">Parcelle</button>
+    <button onclick="goTo('capteurs')">Capteurs</button>
+  </div>
+
+  <!-- PAGE PARCELLE -->
+  <div class="page" id="parcelle">
+    <h1>Parcelle</h1>
+    <p>Gestion des parcelles du jardin.</p>
+    <p>Contenu à venir.</p>
+    <br>
+    <button class="back" onclick="goTo('home')">← Retour</button>
+  </div>
+
+  <!-- PAGE CAPTEURS -->
+  <div class="page" id="capteurs">
+    <h1>Capteurs</h1>
+    <p>Suivi des capteurs.</p>
+    <p>Contenu à venir.</p>
+    <br>
+    <button class="back" onclick="goTo('home')">← Retour</button>
+  </div>
+
+  <script>
+    function goTo(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    const WS_URL = 'ws://172.31.249.221:45678';
+
+    function connect() {
+      const ws = new WebSocket(WS_URL);
+
+      ws.onopen = function () {
+        document.getElementById('status-text').textContent = 'Connecté';
+        document.getElementById('status-text').style.color = 'green';
+      };
+
+      ws.onclose = function () {
+        document.getElementById('status-text').textContent = 'Déconnecté';
+        document.getElementById('status-text').style.color = 'red';
+        setTimeout(connect, 3000);
+      };
+
+      ws.onerror = function () {
+        document.getElementById('status-text').textContent = 'Erreur de connexion';
+        document.getElementById('status-text').style.color = 'red';
+      };
+    }
+
+    connect();
+  </script>
+
+</body>
+</html>
