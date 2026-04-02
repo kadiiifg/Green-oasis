@@ -420,7 +420,7 @@
 <div id="toast"></div>
 
 <script>
-    const WS_URL = 'ws://localhost:45678';
+    const WS_URL = 'ws://172.31.249.221:45678';
 
     let ws = null;
     let wsConnecte = false;
@@ -483,9 +483,12 @@
     }
 
     function extraireCorps(reponse) {
-        var brut = reponse.response_body || reponse.body || '{}';
+    var brut = reponse.response_body || reponse.body || {};
+    if (typeof brut === 'string') {
         try { return JSON.parse(brut); } catch(e) { return {}; }
     }
+    return brut;
+}
 
     function afficherPage(id) {
         document.querySelectorAll('body > .page').forEach(function(p) {
