@@ -148,6 +148,13 @@ public class BackendServer {
                 return new Response(requete.getRequestId(), dataMapper.writeValueAsString(array));
             }
 
+            // ── COUNT CAPTEURS ACTIFS ─────────────────────────────────────
+            case "CHAT.COUNT_CAPTEURS": {
+                int nb = CapteurDao.countActifs();
+                return new Response(requete.getRequestId(),
+                        "{\"nb\":" + nb + "}");
+            }
+
             // ── PARCELLES ─────────────────────────────────────────────────
             case "CHAT.SELECT_PARCELLES": {
                 List<String> parcelles = ParcelleDao.selectAll();
