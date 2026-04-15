@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAT Green Oasis - Document d'Architecture Technique</title>
+    <style>
+        @media print {
+            body { background: white; }
+            .no-print { display: none; }
+            pre, code { white-space: pre-wrap; word-wrap: break-word; }
+            .page-break { page-break-before: always; }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid #2e7d32;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .meta {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            background: #e8f5e9;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        h2 {
+            color: #1565c0;
+            border-left: 4px solid #1565c0;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+
+        h3 {
+            color: #333;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #1565c0;
+            color: white;
+        }
+
+        tr:nth-child(even) { background: #f9f9f9; }
+
+        pre {
+            background: #263238;
+            color: #aed581;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+
+        .inline-code {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Consolas', monospace;
+        }
+
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .diagram {
+            background: #fafafa;
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 6px;
+            font-family: 'Consolas', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .btn-print {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-print:hover {
+            background: #1b5e20;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #888;
+            font-size: 14px;
+        }
+
+        .todo-list input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .todo-list li {
+            list-style: none;
+            margin: 10px 0;
+        }
+
+        .todo-list {
+            padding-left: 0;
+        }
+    </style>
+</head>
+<body>
+    <button class="btn-print no-print" onclick="window.print()">🖨️ Imprimer en PDF</button>
+
+    <div class="container">
+        <header>
+            <h1>🌿 Document d'Architecture Technique</h1>
+            <p class="subtitle">Green Oasis — SIRIUS ING1 EPISEN</p>
+            <div class="meta">
+                <span class="meta-item">📋 Version 1.0</span>
+                <span class="meta-item">📅 Avril 2026</span>
+                <span class="meta-item">👥 Ilyas, Amine, Yahya, Alice</span>
+            </div>
+        </header>
+
+        <section>
+            <h2>1. Vue d'ensemble</h2>
+
+            <h3>1.1 Contexte du projet</h3>
+            <p>Green Oasis est une application de gestion de jardins et parcelles agricoles avec suivi en temps réel des capteurs IoT. Projet étudiant ING1 EPISEN-UPEC.</p>
+
+            <h3>1.2 Objectifs</h3>
+            <ul>
+                <li>Centraliser la gestion des parcelles et jardins</li>
+                <li>Surveiller les capteurs en temps réel (humidité, température, sol)</li>
+                <li>Générer des alertes lors du dépassement des seuils</li>
+                <li>Fournir une interface admin et utilisateur</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Architecture logicielle</h2>
+
+            <h3>2.1 Architecture multi-couches</h3>
+            <div class="diagram">
+┌─────────────────────────────────────────────────────────────┐
+│                    FRONTEND (HTML/CSS/JS)                   │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  index.html + WebSocket Client                      │    │
+│  │  - Login                                            │    │
+│  │  - Dashboard Admin                                  │    │
+│  │  - Dashboard Utilisateur                            │    │
+│  │  - Gestion Parcelles/Capteurs                       │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ WebSocket (RFC 6455)
+                            │ ws://172.31.249.221:45678
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                    BACKEND (Java 17)                        │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  BackendServer.java                                 │    │
+│  │  - ServerSocket                                     │    │
+│  │  - WebSocket Handshake                              │    │
+│  │  - Traitement commandes (switch/case)               │    │
+│  └─────────────────────────────────────────────────────┘    │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  WebRequestHandler.java                             │    │
+│  │  - Handshake WebSocket                              │    │
+│  │  - Lecture/Écriture frames RFC 6455                 │    │
+│  └─────────────────────────────────────────────────────┘    │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  DAO (Data Access Objects)                          │    │
+│  │  - UserDao.java        (login, selectAll)           │    │
+│  │  - ParcelleDao.java    (CRUD parcelles)             │    │
+│  │  - CapteurDao.java     (seuils, count)              │    │
+│  │  - PlantDao.java       (plantes)                    │    │
+│  └─────────────────────────────────────────────────────┘    │
+│  ┌─────────────────────────────────────────────────────┐    │
+│  │  ConnectionPool.java                                │    │
+│  │  - Pool de connexions JDBC custom                   │    │
+│  │  - Gestion des connexions libres/en cours           │    │
+│  └─────────────────────────────────────────────────────┘    │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            │ JDBC
+                            │ mysql-connector-java
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│              BASE DE DONNÉES (MySQL 8)                      │
+│  Host : 172.31.252.157                                      │
+│  Database : greenoasis_db                                   │
+│  User : toto / Password : toto                              │
+│                                                             │
+│  Tables : users, JARDIN, PARCELLE, plantes, capteurs,       │
+│           seuil, releves, historiques, alertes, cultiver    │
+└─────────────────────────────────────────────────────────────┘
+            </div>
+
+            <h3>2.2 Structure Maven multi-module</h3>
+            <div class="diagram">
+green-oasis/
+├── pom.xml (parent)
+├── xmart-chat-business-dto/    # Objets métier (AskHello, HelloAnswer, Shutdown)
+├── xmart-chat-backend/         # Serveur Java + DAO
+└── xmart-chat-cli/             # Client CLI
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Technologies utilisées</h2>
+
+            <table>
+                <tr>
+                    <th>Couche</th>
+                    <th>Technologie</th>
+                    <th>Version</th>
+                </tr>
+                <tr><td>Backend</td><td>Java</td><td>17</td></tr>
+                <tr><td>Build</td><td>Maven</td><td>3.x</td></tr>
+                <tr><td>JSON</td><td>Jackson</td><td>2.x</td></tr>
+                <tr><td>Base de données</td><td>MySQL</td><td>8</td></tr>
+                <tr><td>Communication</td><td>WebSocket</td><td>RFC 6455</td></tr>
+                <tr><td>Frontend</td><td>HTML/CSS/JS</td><td>Pur (vanilla)</td></tr>
+                <tr><td>Déploiement</td><td>VM Linux</td><td>École</td></tr>
+            </table>
+        </section>
+
+        <section class="page-break">
+            <h2>4. Modèle de données</h2>
+
+            <h3>4.1 Diagramme de classes (simplifié)</h3>
+            <div class="diagram">
+users (1) ──────< (N) historique_recommandations
+JARDIN (1) ──────< (N) PARCELLE
+PARCELLE (1) ────< (N) capteurs
+capteurs (1) ────< (1) seuil
+PARCELLE (1) ────< (N) releves
+releves (1) ──────< (N) alertes
+plantes (N) ──────< (N) PARCELLE (via cultiver)
+            </div>
+
+            <h3>4.2 Schéma de la base de données</h3>
+            <table>
+                <tr>
+                    <th>Table</th>
+                    <th>Colonnes principales</th>
+                </tr>
+                <tr><td><strong>users</strong></td><td>id_user, nom, email, role (utilisateur/programmeur)</td></tr>
+                <tr><td><strong>JARDIN</strong></td><td>id_jardin, nom, adresse, date_creation, superficie</td></tr>
+                <tr><td><strong>PARCELLE</strong></td><td>id_parcelle, nom, surface, type_sol, date_plantation, id_jardin</td></tr>
+                <tr><td><strong>plantes</strong></td><td>id_plantes, nom, espece, type_de_sol_preferer, besoin_eau</td></tr>
+                <tr><td><strong>capteurs</strong></td><td>id_capteur, reference, type, modele, date_installation, activite, id_parcelle</td></tr>
+                <tr><td><strong>seuil</strong></td><td>id_seuil, type_capteur, valeur_min, valeur_max, id_capteur</td></tr>
+                <tr><td><strong>releves</strong></td><td>id_releve, date_releve, id_capteur, id_parcelle</td></tr>
+                <tr><td><strong>historiques</strong></td><td>id_historique, date_analyse, type_analyse, resultat, recommandation, id_parcelle</td></tr>
+                <tr><td><strong>alertes</strong></td><td>id_alerte, date_alerte, message, seuil_atteint, id_releve, id_parcelle</td></tr>
+                <tr><td><strong>cultiver</strong></td><td>id_parcelle, id_plantes (table de jointure)</td></tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>5. Communication et protocoles</h2>
+
+            <h3>5.1 WebSocket (RFC 6455)</h3>
+            <p>Le backend implémente nativement le protocole WebSocket :</p>
+            <ol>
+                <li><strong>Handshake HTTP</strong> : Upgrade vers WebSocket</li>
+                <li><strong>Frames binaires/texte</strong> : Encodage/décodage manuel</li>
+                <li><strong>Masquage</strong> : Client→Server masqué, Server→Client non masqué</li>
+            </ol>
+
+            <pre><code>// Handshake (WebRequestHandler.java)
+String accept = Base64.getEncoder().encodeToString(
+    MessageDigest.getInstance("SHA-1")
+        .digest((key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").getBytes())
+);</code></pre>
+
+            <h3>5.2 Format des messages</h3>
+            <p><strong>Requête client :</strong></p>
+            <pre><code>{
+    "request_id": "r1234567890",
+    "request_order": "CHAT.LOGIN",
+    "request_body": "{\"email\":\"ilyas@greenoasis.fr\"}"
+}</code></pre>
+
+            <p><strong>Réponse serveur :</strong></p>
+            <pre><code>{
+    "response_id": "r1234567890",
+    "response_body": "{\"nom\":\"Ilyas\",\"role\":\"programmeur\"}"
+}</code></pre>
+
+            <h3>5.3 Commandes implémentées</h3>
+            <table>
+                <tr>
+                    <th>Commande</th>
+                    <th>Rôle</th>
+                    <th>Description</th>
+                </tr>
+                <tr><td><code>CHAT.LOGIN</code></td><td>Tous</td><td>Authentification par email</td></tr>
+                <tr><td><code>CHAT.SELECT_USERS</code></td><td>Admin</td><td>Liste des utilisateurs</td></tr>
+                <tr><td><code>CHAT.SELECT_PARCELLES</code></td><td>Tous</td><td>Liste des parcelles avec alertes</td></tr>
+                <tr><td><code>CHAT.SELECT_PARCELLE_DETAIL</code></td><td>Tous</td><td>Détail d'une parcelle</td></tr>
+                <tr><td><code>CHAT.DELETE_PARCELLE</code></td><td>Admin</td><td>Supprimer une parcelle</td></tr>
+                <tr><td><code>CHAT.SELECT_CAPTEURS_PARCELLE</code></td><td>Tous</td><td>Capteurs d'une parcelle</td></tr>
+                <tr><td><code>CHAT.UPDATE_SEUIL</code></td><td>Admin</td><td>Modifier seuils capteur</td></tr>
+                <tr><td><code>CHAT.COUNT_CAPTEURS</code></td><td>Admin</td><td>Nombre de capteurs actifs</td></tr>
+                <tr><td><code>CHAT.SELECT_PLANTS</code></td><td>Tous</td><td>Liste des plantes</td></tr>
+                <tr><td><code>CHAT.INSERT_PLANT</code></td><td>Admin</td><td>Ajouter une plante</td></tr>
+                <tr><td><code>CHAT.DELETE_PLANT</code></td><td>Admin</td><td>Supprimer une plante</td></tr>
+            </table>
+        </section>
+
+        <section class="page-break">
+            <h2>6. Pool de connexions JDBC</h2>
+
+            <h3>6.1 Architecture du pool</h3>
+            <pre><code>ConnectionPool {
+    LinkedList&lt;Connection&gt; libres;   // Connexions disponibles
+    LinkedList&lt;Connection&gt; enCours;  // Connexions utilisées
+}</code></pre>
+
+            <h3>6.2 Fonctionnement</h3>
+            <ol>
+                <li><strong>Initialisation</strong> : Création de N connexions au démarrage</li>
+                <li><strong>Acquisition</strong> : <code>getConnection()</code> retire une connexion de <code>libres</code></li>
+                <li><strong>Libération</strong> : <code>releaseConnection()</code> retourne la connexion au pool</li>
+                <li><strong>Fermeture</strong> : <code>fermerTout()</code> ferme toutes les connexions</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>7. Déploiement</h2>
+
+            <h3>7.1 Infrastructure</h3>
+            <table>
+                <tr>
+                    <th>Composant</th>
+                    <th>Host</th>
+                    <th>Port</th>
+                    <th>Credentials</th>
+                </tr>
+                <tr><td>Backend VM</td><td>172.31.249.221</td><td>45678</td><td>greenoasis / ?</td></tr>
+                <tr><td>Database VM</td><td>172.31.252.157</td><td>3306</td><td>toto / toto</td></tr>
+            </table>
+
+            <h3>7.2 Procédure de déploiement</h3>
+            <pre><code># 1. Build
+mvn clean package -DskipTests
+
+# 2. Déploiement backend
+scp xmart-chat-backend/target/*.jar greenoasis@172.31.249.221:~/
+
+# 3. Lancement
+ssh greenoasis@172.31.249.221 "java -jar ~/xmart-chat-backend-1.0-SNAPSHOT-jar-with-dependencies.jar"</code></pre>
+
+            <h3>7.3 Script de démarrage (start.sh)</h3>
+            <pre><code>#!/bin/bash
+java -jar ~/xmart-chat-backend-1.0-SNAPSHOT-jar-with-dependencies.jar</code></pre>
+        </section>
+
+        <section>
+            <h2>8. Sécurité</h2>
+
+            <h3>8.1 Authentification</h3>
+            <ul>
+                <li>Login par email uniquement (pas de mot de passe)</li>
+                <li>Rôles : <code>utilisateur</code> ou <code>programmeur</code></li>
+                <li>Session WebSocket non persistante</li>
+            </ul>
+
+            <h3>8.2 Points d'amélioration</h3>
+            <ul class="todo-list">
+                <li><input type="checkbox"> Ajouter authentification par mot de passe</li>
+                <li><input type="checkbox"> Implémenter tokens JWT</li>
+                <li><input type="checkbox"> HTTPS/WSS pour les communications</li>
+                <li><input type="checkbox"> Rate limiting sur les commandes</li>
+            </ul>
+        </section>
+
+        <section class="page-break">
+            <h2>9. Tests et qualité</h2>
+
+            <h3>9.1 Commandes de build</h3>
+            <pre><code>mvn clean package -DskipTests</code></pre>
+
+            <h3>9.2 Fichiers de configuration</h3>
+            <p><strong>database.properties :</strong></p>
+            <pre><code>db.url=jdbc:mysql://172.31.252.157:3306/greenoasis_db
+db.user=toto
+db.password=toto
+db.pool.size=10</code></pre>
+        </section>
+
+        <section>
+            <h2>10. Évolutions prévues</h2>
+
+            <h3>10.1 Fonctionnalités à implémenter</h3>
+            <ul class="todo-list">
+                <li><input type="checkbox"> Version avec IA (recommandations intelligentes)</li>
+                <li><input type="checkbox"> Historique des relevés avec graphiques</li>
+                <li><input type="checkbox"> Notifications push pour alertes</li>
+                <li><input type="checkbox"> Export des données (CSV, PDF)</li>
+            </ul>
+
+            <h3>10.2 Améliorations techniques</h3>
+            <ul class="todo-list">
+                <li><input type="checkbox"> Migration vers Spring Boot</li>
+                <li><input type="checkbox"> API REST supplémentaire à WebSocket</li>
+                <li><input type="checkbox"> Containerisation Docker</li>
+                <li><input type="checkbox"> CI/CD avec GitHub Actions</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>11. Références</h2>
+            <ul>
+                <li><strong>GitHub</strong> : <a href="https://github.com/kadiiifg/Green-oasis.git">github.com/kadiiifg/Green-oasis</a></li>
+                <li><strong>WebSocket RFC 6455</strong> : <a href="https://datatracker.ietf.org/doc/html/rfc6455">datatracker.ietf.org/doc/html/rfc6455</a></li>
+                <li><strong>Jackson</strong> : <a href="https://github.com/FasterXML/jackson">github.com/FasterXML/jackson</a></li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>📄 Document généré pour la démonstration finale — ING1 EPISEN UPEC</p>
+            <p>© 2026 Green Oasis Team</p>
+        </footer>
+    </div>
+</body>
+</html>
