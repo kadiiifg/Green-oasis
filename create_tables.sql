@@ -140,6 +140,28 @@ INSERT INTO seuil (type_capteur, valeur_min, valeur_max, id_capteur) VALUES
     ('sol',          6.00,  7.50, 3),
     ('humidite',    40.00, 80.00, 4);
 
+-- ============================================================
+-- ABONNEMENTS NOTIFICATIONS
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS abonnes (
+    id_abonne   INT AUTO_INCREMENT PRIMARY KEY,
+    email       VARCHAR(100) NOT NULL UNIQUE,
+    active      BOOLEAN DEFAULT TRUE,
+    date_abonne DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- ============================================================
+-- DONNÉES DE TEST
+-- ============================================================
+
+INSERT INTO abonnes (email, active) VALUES
+    ('ilyas@greenoasis.fr',  TRUE),
+    ('amine@greenoasis.fr',  TRUE),
+    ('yahya@greenoasis.fr',  TRUE),
+    ('alice@greenoasis.fr',  TRUE),
+    ('bob@greenoasis.fr',    TRUE);
+
 INSERT INTO cultiver (id_parcelle, id_plantes) VALUES
     (1, 1), -- Parcelle A : Tomate
     (1, 2), -- Parcelle A : Courgette

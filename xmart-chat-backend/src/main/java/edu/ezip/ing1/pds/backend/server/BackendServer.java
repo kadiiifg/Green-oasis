@@ -2,6 +2,7 @@ package edu.ezip.ing1.pds.backend.server;
 
 import com.fasterxml.jackson.databind.*;
 import com.fasterxml.jackson.databind.node.ArrayNode;
+import edu.ezip.ing1.pds.backend.database.AbonneDao;
 import edu.ezip.ing1.pds.backend.database.CapteurDao;
 import edu.ezip.ing1.pds.backend.database.ParcelleDao;
 import edu.ezip.ing1.pds.backend.database.PlantDao;
@@ -220,6 +221,25 @@ public class BackendServer {
                         "{\"message\":\"" + lignes + " seuil(s) mis a jour.\"}");
             }
 
+            // ── ABONNEMENTS (IA notification via n8n) ────────────────────
+            case "CHAT.SABONNER": {
+                LoginDto dto = dataMapper.readValue(corps, LoginDto.class);
+                AbonneDao.sabonner(dto.email);
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Abonné(e) aux notifications IA\"}");
+            }
+            case "CHAT.DESABONNER": {
+                LoginDto dto = dataMapper.readValue(corps, LoginDto.class);
+                AbonneDao.desabonner(dto.email);
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Désabonné des notifications\"}");
+            }
+            case "CHAT.ABONNES_COUNT": {
+                List<String> abonnes = AbonneDao.getAbonnesActifs();
+                return new Response(requete.getRequestId(),
+                        "{\"nb\":" + abonnes.size() + ",\"emails\":" + dataMapper.writeValueAsString(abonnes) + "}");
+            }
+
             // ── HELLO / SHUTDOWN (existant) ────────────────────────────────
             case "CHAT.HELLO": {
                 AskHello hello = dataMapper.readValue(corps, AskHello.class);
@@ -255,4 +275,5 @@ public class BackendServer {
     public static class LoginDto      { public String email; }
     public static class ParcelleIdDto { public int id; }
     public static class SeuilDto      { public int id_capteur; public double valeur_min; public double valeur_max; }
+    public static class VoidDto       { }  // Pour les commandes sans paramètre
 }
