@@ -11,6 +11,7 @@
     <artifactId>xmart-chat-backend</artifactId>
 
     <build>
+        <finalName>G1</finalName>
         <plugins>
             <plugin>
                 <artifactId>maven-assembly-plugin</artifactId>

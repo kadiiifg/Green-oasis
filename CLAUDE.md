@@ -1,0 +1,116 @@
+# CLAUDE.md
+
+## 🌿 Green Oasis — SIRIUS ING1 EPISEN
+
+**Application de gestion d'un jardin connecté**. Elle permet de surveiller des parcelles, des capteurs et des alertes via une interface web qui communique avec un backend Java en WebSocket.
+
+---
+## Architecture du projet
+
+| Module | Rôle | Principaux packages / classes |
+|--------|------|--------------------------------|
+| `xmart-chat-backend` | Serveur Java (WebSocket + TCP) – gère la logique métier, les accès DB, les endpoints WebSocket et TCP. | `edu.ezip.ing1.pds.backend.server.*`, `edu.ezip.ing1.pds.backend.database.*`, `edu.ezip.ing1.pds.backend.request.*` |
+| `xmart-chat-business-dto` | Objets de transfert (DTO) partagés entre le backend, le CLI et le front. | `edu.ezip.ing1.pds.business.dto.*` |
+| `xmart-chat-cli` | Client console qui parle au backend via socket TCP (JSON). | `edu.ezip.ing1.pds.cli.MainCli` |
+| `xmart-chat-front` | Interface web statique (HTML/CSS/JS) qui se connecte au serveur via le protocole WebSocket natif du navigateur. | `index.html` (tout le CSS/JS est inline) |
+
+---
+## Prérequis
+
+- **Java 17+** (JDK installé et accessible via `java`).
+- **Maven 3.8+** (`mvn` utilisé pour la compilation et le packaging).
+- **MySQL 8+** (ou tout autre serveur compatible JDBC). Un script de création de schéma est fourni (`create_tables.sql`).
+- **Navigateur web** moderne (Chrome, Firefox, Edge…) pour la partie front.
+
+---
+## Compilation & exécution
+
+### 1️⃣ Base de données
+```bash
+# Crée la base "greenoasis_db" et charge le schéma
+mysql -u <user> -p greenoasis_db < create_tables.sql
+```
+
+### 2️⃣ Backend
+```bash
+# Depuis la racine du projet (le dossier qui contient les sous‑modules) :
+cd xmart-chat-backend
+# Compile le projet, inclut toutes les dépendances dans un JAR "fat".
+#mvn clean package -DskipTests   # passe les tests si vous ne voulez pas les exécuter maintenant
+# Lancement du serveur (le JAR est généré dans target/)
+java -jar target/xmart-chat-backend-1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+Le serveur écoute par défaut sur le **port 45678** et accepte les connexions WebSocket et TCP.
+
+### 3️⃣ Frontend
+Ouvrez simplement le fichier HTML dans un navigateur :
+```
+# depuis la racine du projet
+type xmart-chat-front\index.html in your favourite browser
+```
+Le front se connectera automatiquement au serveur WebSocket lancé à l’étape précédente.
+
+### 4️⃣ CLI (optionnel)
+```bash
+cd xmart-chat-cli
+mvn clean package -DskipTests
+java -jar target/xmart-chat-cli-1.0-SNAPSHOT-jar-with-dependencies.jar
+```
+Le client vous propose un prompt interactif pour envoyer les mêmes commandes que le front.
+
+---
+## Tests unitaires
+Le projet inclut déjà quelques tests JUnit dans `src/test/java` du module backend. Pour les exécuter :
+```bash
+mvn test
+```
+Ils seront également lancés automatiquement par le workflow GitHub Actions (voir le fichier `.github/workflows/ci.yml`).
+
+---
+## Repository layout (tree simplifié)
+```
+Green-oasis-fixed/
+├─ .github/                # Workflow GitHub Actions (CI)
+├─ xmart-chat-backend/    # Backend serveur Java
+│   ├─ src/main/java/…
+│   ├─ src/main/resources/ (database.properties, chat‑backend‑server.properties)
+│   └─ pom.xml
+├─ xmart-chat-business-dto/ # DTOs partagés
+│   └─ src/main/java/…
+├─ xmart-chat-cli/         # Client console
+│   └─ src/main/java/…
+├─ xmart-chat-front/       # Frontend HTML (single‑page)
+│   └─ index.html
+├─ create_tables.sql       # Script de création de la base MySQL
+├─ CONTEXTE_CLAUDE.md      # Contexte additionnel pour Claude
+├─ README.md               # Présentation du projet (celui‑ci)
+└─ CLAUDE.md               # <‑ Ce fichier !
+```
+
+---
+## Guidelines for Claude Code (what the assistant can safely do)
+- **Read‑only** actions : `Read`, `Grep`, `Glob` – the assistant may explore any file in the repo.
+- **Write actions** : only the `CLAUDE.md` file is edited by the assistant (creation/modification). No other source files are changed without explicit user consent.
+- **Run commands** : the assistant can suggest Maven commands, `java -jar …`, `git` commands, but will never execute them unless you explicitly ask.
+- **Security** : the backend currently uses a very simple authentication (lookup by email). Consider adding password hashing / JWT – the assistant can propose a migration plan.
+
+---
+## Équipe
+| Membre | Rôle dans le projet |
+|--------|----------------------|
+| Ilyas  | Login, Users, Delete parcelle, Update seuil |
+| Amine  | Parcelles (SELECT, DETAIL) |
+| Yahya  | Capteurs (SELECT, COUNT) |
+| Alice  | Utilisateur – accès lecture seulement |
+| Bob    | Utilisateur – accès lecture seulement |
+
+---
+## Checklist pour la prochaine itération
+- [ ] Ajouter un pool JDBC robuste (ex. HikariCP) ;
+- [ ] Implémenter une authentification sécurisée (hash + JWT) ;
+- [ ] Refactoriser le WebSocket en utilisant une bibliothèque maintenue (Jetty, Tyrus…) ;
+- [ ] Remplacer les `System.out.println` par un logger (SLF4J/Logback) ;
+- [ ] Ajouter des tests d’intégration pour le flux WebSocket.
+
+---
+*Generated by Claude Code*

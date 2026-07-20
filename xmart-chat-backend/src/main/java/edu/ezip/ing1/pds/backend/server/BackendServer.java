@@ -36,6 +36,10 @@ public class BackendServer {
 
     public void demarrer() throws IOException {
         System.out.println("=== Serveur backend SIRIUS demarre sur le port " + port + " ===");
+        
+        // Démarrer la surveillance des seuils et alertes
+        //NotificationService.surveillerSeuils();
+
         try (ServerSocket serverSocket = new ServerSocket(port)) {
 
             while (true) {
@@ -131,7 +135,7 @@ public class BackendServer {
                 }
                 String[] parts = result.split("\\|");
                 return new Response(requete.getRequestId(),
-                        "{\"nom\":\"" + parts[0] + "\",\"role\":\"" + parts[1] + "\"}");
+                        "{\"prenom\":\"" + parts[0] + "\",\"nom\":\"" + parts[1] + "\",\"role\":\"" + parts[2] + "\",\"email\":\"" + parts[3] + "\"}");
             }
 
             // ── USERS (admin) ──────────────────────────────────────────────
@@ -142,11 +146,60 @@ public class BackendServer {
                     String[] p = u.split("\\|");
                     array.addObject()
                             .put("id",    Integer.parseInt(p[0]))
-                            .put("nom",   p[1])
-                            .put("email", p[2])
-                            .put("role",  p[3]);
+                            .put("prenom",p[1])
+                            .put("nom",   p[2])
+                            .put("email", p[3])
+                            .put("role",  p[4]);
                 }
                 return new Response(requete.getRequestId(), dataMapper.writeValueAsString(array));
+            }
+            case "CHAT.INSERT_USER": {
+                UserDto dto = dataMapper.readValue(corps, UserDto.class);
+                String status = UserDao.insert(dto.prenom, dto.nom, dto.email, dto.role);
+                if ("DUPLICATE".equals(status)) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Email deja utilise\"}");
+                }
+                if (status.startsWith("ERROR:")) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"" + status.substring(6) + "\"}");
+                }
+                
+
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Utilisateur cree : " + dto.prenom + " " + dto.nom + "\"}");
+            }
+            case "CHAT.UPDATE_USER": {
+                UserDto dto = dataMapper.readValue(corps, UserDto.class);
+                String status = UserDao.update(dto.id, dto.prenom, dto.nom, dto.email, dto.role);
+                if ("DUPLICATE".equals(status)) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Email deja utilise par un autre utilisateur\"}");
+                }
+                if ("NOT_FOUND".equals(status)) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Utilisateur non trouve\"}");
+                }
+                if (status.startsWith("ERROR:")) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"" + status.substring(6) + "\"}");
+                }
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Utilisateur modifie : " + dto.nom + "\"}");
+            }
+            case "CHAT.DELETE_USER": {
+                DeleteDto dto = dataMapper.readValue(corps, DeleteDto.class);
+                String status = UserDao.delete(dto.id);
+                if ("NOT_FOUND".equals(status)) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Utilisateur non trouve\"}");
+                }
+                if (status.startsWith("ERROR:")) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"" + status.substring(6) + "\"}");
+                }
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Utilisateur supprime\"}");
             }
 
             // ── COUNT CAPTEURS ACTIFS ─────────────────────────────────────
@@ -195,6 +248,30 @@ public class BackendServer {
                 return new Response(requete.getRequestId(),
                         "{\"message\":\"" + lignes + " parcelle(s) supprimee(s).\"}");
             }
+            case "CHAT.INSERT_PARCELLE": {
+                ParcelleDto dto = dataMapper.readValue(corps, ParcelleDto.class);
+                String status = ParcelleDao.insert(dto.nom, dto.surface, dto.type_sol, dto.date_plantation, dto.id_jardin);
+                if (status.startsWith("ERROR:")) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"" + status.substring(6) + "\"}");
+                }
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Parcelle creee : " + dto.nom + "\"}");
+            }
+            case "CHAT.UPDATE_PARCELLE": {
+                ParcelleDto dto = dataMapper.readValue(corps, ParcelleDto.class);
+                String status = ParcelleDao.update(dto.id, dto.nom, dto.surface, dto.type_sol);
+                if ("NOT_FOUND".equals(status)) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Parcelle non trouvee\"}");
+                }
+                if (status.startsWith("ERROR:")) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"" + status.substring(6) + "\"}");
+                }
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Parcelle modifiee : " + dto.nom + "\"}");
+            }
 
             // ── CAPTEURS ──────────────────────────────────────────────────
             case "CHAT.SELECT_CAPTEURS_PARCELLE": {
@@ -221,7 +298,42 @@ public class BackendServer {
                         "{\"message\":\"" + lignes + " seuil(s) mis a jour.\"}");
             }
 
-            // ── ABONNEMENTS (IA notification via n8n) ────────────────────
+            // ── CAPTEURS CRUD ─────────────────────────────────────────────
+            case "CHAT.AJOUTER_CAPTEUR_AVEC_SEUIL": {
+                CapteurDto dto = dataMapper.readValue(corps, CapteurDto.class);
+                if (dto.seuil_min > dto.seuil_max) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Le seuil minimum ne peut pas être supérieur au seuil maximum\"}");
+                }
+                String status = CapteurDao.insertWithSeuil(dto.reference, dto.type, dto.modele, dto.actif,
+                                                   dto.id_parcelle, dto.seuil_min, dto.seuil_max);
+                if ("PARCELLE_NOT_FOUND".equals(status)) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Parcelle non trouvee\"}");
+                }
+                if (status.startsWith("ERROR:")) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"" + status.substring(6) + "\"}");
+                }
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Capteur cree : " + dto.reference + "\"}");
+            }
+            case "CHAT.DELETE_CAPTEUR": {
+                DeleteDto dto = dataMapper.readValue(corps, DeleteDto.class);
+                String status = CapteurDao.delete(dto.id);
+                if ("NOT_FOUND".equals(status)) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"Capteur non trouve\"}");
+                }
+                if (status.startsWith("ERROR:")) {
+                    return new Response(requete.getRequestId(),
+                            "{\"error\":\"" + status.substring(6) + "\"}");
+                }
+                return new Response(requete.getRequestId(),
+                        "{\"message\":\"Capteur supprime\"}");
+            }
+
+            // ── ABONNEMENTS ────────────────────────────────────────────────
             case "CHAT.SABONNER": {
                 LoginDto dto = dataMapper.readValue(corps, LoginDto.class);
                 AbonneDao.sabonner(dto.email);
@@ -276,4 +388,7 @@ public class BackendServer {
     public static class ParcelleIdDto { public int id; }
     public static class SeuilDto      { public int id_capteur; public double valeur_min; public double valeur_max; }
     public static class VoidDto       { }  // Pour les commandes sans paramètre
+    public static class UserDto       { public int id; public String prenom; public String nom; public String email; public String role; }
+    public static class ParcelleDto   { public int id; public String nom; public double surface; public String type_sol; public String date_plantation; public int id_jardin; }
+    public static class CapteurDto    { public String reference; public String type; public String modele; public boolean actif; public int id_parcelle; public double seuil_min; public double seuil_max; }
 }

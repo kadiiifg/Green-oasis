@@ -84,6 +84,15 @@ public class ParcelleDao {
         Connection conn = null;
         try {
             conn = DataSource.getConnection();
+            // Supprimer d'abord les dépendances pour éviter les erreurs FK
+            conn.prepareStatement("DELETE FROM cultiver WHERE id_parcelle = " + id).executeUpdate();
+            conn.prepareStatement("DELETE FROM alertes WHERE id_parcelle = " + id).executeUpdate();
+            conn.prepareStatement("DELETE FROM releves WHERE id_parcelle = " + id).executeUpdate();
+            conn.prepareStatement("DELETE FROM historiques WHERE id_parcelle = " + id).executeUpdate();
+            // Supprimer les seuils liés aux capteurs de cette parcelle
+            conn.prepareStatement("DELETE FROM seuil WHERE id_capteur IN (SELECT id_capteur FROM capteurs WHERE id_parcelle = " + id + ")").executeUpdate();
+            conn.prepareStatement("DELETE FROM capteurs WHERE id_parcelle = " + id).executeUpdate();
+
             PreparedStatement ps = conn.prepareStatement(
                     "DELETE FROM PARCELLE WHERE id_parcelle = ?");
             ps.setInt(1, id);
@@ -95,5 +104,50 @@ public class ParcelleDao {
             DataSource.releaseConnection(conn);
         }
         return lignes;
+    }
+
+    // INSERT — Créer une parcelle
+    public static String insert(String nom, double surface, String typeSol, String datePlantation, int idJardin) {
+        Connection conn = null;
+        try {
+            conn = DataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(
+                    "INSERT INTO PARCELLE (nom, surface, type_sol, date_plantation, id_jardin) VALUES (?, ?, ?, ?, ?)");
+            ps.setString(1, nom);
+            ps.setDouble(2, surface);
+            ps.setString(3, typeSol);
+            ps.setDate(4, Date.valueOf(datePlantation));
+            ps.setInt(5, idJardin);
+            ps.executeUpdate();
+            ps.close();
+            return "OK";
+        } catch (Exception e) {
+            System.err.println("Erreur INSERT parcelle : " + e.getMessage());
+            return "ERROR:" + e.getMessage();
+        } finally {
+            DataSource.releaseConnection(conn);
+        }
+    }
+
+    // UPDATE — Modifier une parcelle
+    public static String update(int id, String nom, double surface, String typeSol) {
+        Connection conn = null;
+        try {
+            conn = DataSource.getConnection();
+            PreparedStatement ps = conn.prepareStatement(
+                    "UPDATE PARCELLE SET nom = ?, surface = ?, type_sol = ? WHERE id_parcelle = ?");
+            ps.setString(1, nom);
+            ps.setDouble(2, surface);
+            ps.setString(3, typeSol);
+            ps.setInt(4, id);
+            int lignes = ps.executeUpdate();
+            ps.close();
+            return lignes > 0 ? "OK" : "NOT_FOUND";
+        } catch (Exception e) {
+            System.err.println("Erreur UPDATE parcelle : " + e.getMessage());
+            return "ERROR:" + e.getMessage();
+        } finally {
+            DataSource.releaseConnection(conn);
+        }
     }
 }

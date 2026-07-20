@@ -266,18 +266,46 @@
             display: none;
             z-index: 999;
         }
+
+        /* FORMULAIRES & MODALES */
+        .form-panel { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ddd; }
+        .form-group { margin-bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .form-group input, .form-group select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; flex: 1; min-width: 150px; }
+        .btn-add { background: #2e7d32; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; }
+        .btn-add:hover { background: #1b5e20; }
+        .btn-save { background: #ff9800; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .btn-save:hover { background: #e68a00; }
+        .btn-delete { background: #c62828; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+        .btn-delete:hover { background: #b71c1c; }
+        .action-cell { white-space: nowrap; }
     </style>
 </head>
 <body>
 
-<!-- PAGE LOGIN -->
+<!-- PAGE LOGIN / INSCRIPTION -->
 <div id="login" class="page active">
-    <div class="login-box">
+    <div class="login-box" id="login-box-inner">
         <h1>🌿 Green Oasis</h1>
         <input type="email" id="login-email" placeholder="votre@email.fr" />
         <button onclick="doLogin()">Se connecter</button>
+        <p style="margin-top: 15px; font-size: 13px;">
+            <a href="#" onclick="afficherInscription()" style="color: #c8e6c9; text-decoration: underline;">Créer un compte</a>
+        </p>
         <div id="login-error"></div>
         <div id="ws-status">Connexion au serveur...</div>
+    </div>
+    
+    <div class="login-box" id="register-box-inner" style="display: none;">
+        <h1>📝 Inscription</h1>
+        <input type="text" id="reg-prenom" placeholder="Prénom" />
+        <input type="text" id="reg-nom" placeholder="Nom" />
+        <input type="email" id="reg-email" placeholder="votre@email.fr" />
+        <button onclick="creerCompte()">S'inscrire</button>
+        <p style="margin-top: 15px; font-size: 13px;">
+            <a href="#" onclick="afficherLogin()" style="color: #c8e6c9; text-decoration: underline;">Retour à la connexion</a>
+        </p>
+        <div id="reg-error" style="color: red; font-size: 13px; margin-top: 10px; display: none;"></div>
+        <div id="reg-success" style="color: #c8e6c9; font-size: 13px; margin-top: 10px; display: none;"></div>
     </div>
 </div>
 
@@ -295,6 +323,7 @@
     <div id="user-dashboard" class="page active">
         <div class="contenu">
             <h3>Mes parcelles</h3>
+
             <div id="user-alerte" style="background:#ffebee;color:#c62828;padding:10px 14px;border-radius:6px;margin-bottom:16px;display:none;"></div>
             <div class="grille" id="user-grille">
                 <div class="message">Chargement...</div>
@@ -354,12 +383,23 @@
             </div>
 
             <div class="tabs">
-                <button class="tab active" onclick="changerTab('tab-parcelles', this)">Parcelles <small>(Amine)</small></button>
-                <button class="tab"        onclick="changerTab('tab-capteurs',  this)">Capteurs <small>(Yahya)</small></button>
-                <button class="tab"        onclick="changerTab('tab-users',     this)">Utilisateurs <small>(Ilyas)</small></button>
+                <button class="tab active" onclick="changerTab('tab-parcelles', this)">Parcelles</button>
+                <button class="tab"        onclick="changerTab('tab-capteurs',  this)">Capteurs</button>
+                <button class="tab"        onclick="changerTab('tab-users',     this)">Utilisateurs</button>
+                <button class="tab"        onclick="changerTab('tab-plantes',   this)">Plantes</button>
             </div>
 
             <div id="tab-parcelles" class="tab-contenu active">
+                <div class="form-panel">
+                    <h4>Ajouter une parcelle</h4>
+                    <div class="form-group">
+                        <input type="text" id="add-parcelle-nom" placeholder="Nom de la parcelle" />
+                        <input type="number" id="add-parcelle-surface" placeholder="Surface (m²)" />
+                        <input type="text" id="add-parcelle-sol" placeholder="Type de sol" />
+                        <input type="date" id="add-parcelle-date" value="2024-01-01" />
+                        <button class="btn-add" onclick="ajouterParcelle()">Ajouter</button>
+                    </div>
+                </div>
                 <div class="tableau-wrap">
                     <table>
                         <thead>
@@ -386,12 +426,46 @@
             </div>
 
             <div id="tab-users" class="tab-contenu">
+                <div class="form-panel">
+                    <h4>Ajouter un utilisateur</h4>
+                    <div class="form-group">
+                        <input type="text" id="add-user-prenom" placeholder="Prénom" />
+                        <input type="text" id="add-user-nom" placeholder="Nom" />
+                        <input type="email" id="add-user-email" placeholder="Email" />
+                        <select id="add-user-role">
+                            <option value="utilisateur">Utilisateur</option>
+                            <option value="programmeur">Programmeur (Admin)</option>
+                        </select>
+                        <button class="btn-add" onclick="ajouterUser()">Ajouter</button>
+                    </div>
+                </div>
                 <div class="tableau-wrap">
                     <table>
                         <thead>
-                        <tr><th>ID</th><th>Nom</th><th>Email</th><th>Rôle</th></tr>
+                        <tr><th>ID</th><th>Prénom</th><th>Nom</th><th>Email</th><th>Rôle</th><th>Actions</th></tr>
                         </thead>
                         <tbody id="tbody-users">
+                        <tr><td colspan="6" class="message">Chargement...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tab-plantes" class="tab-contenu">
+                <div class="form-panel">
+                    <h4>Ajouter une plante</h4>
+                    <div class="form-group">
+                        <input type="text" id="add-plante-nom" placeholder="Nom commun" />
+                        <input type="text" id="add-plante-espece" placeholder="Espèce scientifique" />
+                        <button class="btn-add" onclick="ajouterPlante()">Ajouter</button>
+                    </div>
+                </div>
+                <div class="tableau-wrap">
+                    <table>
+                        <thead>
+                        <tr><th>ID</th><th>Nom</th><th>Espèce</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="tbody-plantes">
                         <tr><td colspan="4" class="message">Chargement...</td></tr>
                         </tbody>
                     </table>
@@ -414,6 +488,16 @@
             </div>
             <div class="detail-info">
                 <p><strong>Capteurs de cette parcelle :</strong></p>
+                <div class="form-panel" style="margin-top: 10px;">
+                    <div class="form-group">
+                        <input type="text" id="add-cap-ref" placeholder="Réf. (ex: C-05)" />
+                        <input type="text" id="add-cap-type" placeholder="Type (ex: humidite)" />
+                        <input type="text" id="add-cap-modele" placeholder="Modèle" />
+                        <input type="number" id="add-cap-min" placeholder="Min" style="max-width:80px;" />
+                        <input type="number" id="add-cap-max" placeholder="Max" style="max-width:80px;" />
+                        <button class="btn-add" onclick="ajouterCapteur()">Ajouter capteur</button>
+                    </div>
+                </div>
                 <div id="a-capteurs"></div>
             </div>
             <button class="btn-danger" onclick="supprimerParcelle()">🗑️ Supprimer cette parcelle</button>
@@ -514,6 +598,7 @@
         document.getElementById(tabId).classList.add('active');
         bouton.classList.add('active');
         if (tabId === 'tab-users') chargerUsers();
+        if (tabId === 'tab-plantes') chargerPlantes();
     }
 
     function afficherToast(msg) {
@@ -523,8 +608,19 @@
         setTimeout(function() { t.style.display = 'none'; }, 3000);
     }
 
-    async function doLogin() {
-        var email = document.getElementById('login-email').value.trim();
+    function allerAuDashboard(role) {
+        if (role === 'programmeur') {
+            afficherPage('page-admin');
+            chargerDashboardAdmin();
+        } else {
+            afficherPage('page-user');
+            chargerDashboardUser();
+        }
+        location.hash = '#dashboard';
+    }
+
+    async function doLogin(autoEmail = null) {
+        var email = autoEmail || document.getElementById('login-email').value.trim();
         var errDiv = document.getElementById('login-error');
         errDiv.style.display = 'none';
 
@@ -547,15 +643,17 @@
                 return;
             }
             utilisateurCourant = reponse;
+            
+            // Persistance login
+            sessionStorage.setItem('userEmail', reponse.email);
+            sessionStorage.setItem('userRole', reponse.role);
+
             if (reponse.role === 'programmeur') {
-                document.getElementById('admin-nom').textContent = reponse.nom;
-                afficherPage('page-admin');
-                chargerDashboardAdmin();
+                document.getElementById('admin-nom').textContent = reponse.prenom + ' ' + reponse.nom;
             } else {
-                document.getElementById('user-nom').textContent = reponse.nom;
-                afficherPage('page-user');
-                chargerDashboardUser();
+                document.getElementById('user-nom').textContent = reponse.prenom + ' ' + reponse.nom;
             }
+            allerAuDashboard(reponse.role);
         } catch(e) {
             errDiv.textContent = 'Erreur : ' + e.message;
             errDiv.style.display = 'block';
@@ -564,8 +662,12 @@
 
     function logout() {
         utilisateurCourant = null;
+        sessionStorage.removeItem('userEmail');
+        sessionStorage.removeItem('userRole');
         document.getElementById('login-email').value = '';
+        location.hash = '';
         afficherPage('login');
+        afficherLogin(); // S'assurer qu'on affiche bien la vue login et non register
     }
 
     async function chargerDashboardUser() {
@@ -675,9 +777,10 @@
                 + '<td>' + (p.nb_alertes > 0
                     ? '<span class="badge alerte">⚠️ ' + p.nb_alertes + '</span>'
                     : '<span class="badge ok">✅ 0</span>') + '</td>'
-                + '<td>'
+                + '<td class="action-cell">'
                 + '<button class="btn-edit" onclick="chargerDetailAdmin(' + p.id + ',\'' + p.nom + '\')">Détail</button> '
-                + '<button class="btn-edit" style="background:#c62828" onclick="confirmerSuppression(' + p.id + ')">Supprimer</button>'
+                + '<button class="btn-save" onclick="modifierParcelle(' + p.id + ',\'' + p.nom + '\',' + p.surface + ',\'' + p.type_sol + '\')">Modifier</button> '
+                + '<button class="btn-delete" onclick="confirmerSuppression(' + p.id + ')">Supprimer</button>'
                 + '</td>';
             tbody.appendChild(tr);
         });
@@ -686,16 +789,21 @@
     function afficherTableauUsers(users) {
         var tbody = document.getElementById('tbody-users');
         if (users.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" class="message">Aucun utilisateur.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" class="message">Aucun utilisateur.</td></tr>';
             return;
         }
         tbody.innerHTML = '';
         users.forEach(function(u) {
             var tr = document.createElement('tr');
             tr.innerHTML = '<td>' + u.id + '</td>'
+                + '<td><strong>' + u.prenom + '</strong></td>'
                 + '<td><strong>' + u.nom + '</strong></td>'
                 + '<td>' + u.email + '</td>'
-                + '<td>' + u.role + '</td>';
+                + '<td>' + u.role + '</td>'
+                + '<td class="action-cell">'
+                + '<button class="btn-save" onclick="modifierUser(' + u.id + ',\'' + u.prenom + '\',\'' + u.nom + '\',\'' + u.email + '\',\'' + u.role + '\')">Modifier</button> '
+                + '<button class="btn-delete" onclick="supprimerUser(' + u.id + ')">Supprimer</button>'
+                + '</td>';
             tbody.appendChild(tr);
         });
     }
@@ -757,7 +865,10 @@
                     + '<td>' + (c.actif ? '✅' : '❌') + '</td>'
                     + '<td>' + c.seuil_min + '</td>'
                     + '<td>' + c.seuil_max + '</td>'
-                    + '<td><button class="btn-edit" onclick="modifierSeuil(' + c.id + ',' + c.seuil_min + ',' + c.seuil_max + ')">Modifier seuil</button></td>'
+                    + '<td class="action-cell">'
+                    + '<button class="btn-edit" onclick="modifierSeuil(' + c.id + ',' + c.seuil_min + ',' + c.seuil_max + ')">Modifier seuil</button> '
+                    + '<button class="btn-delete" onclick="supprimerCapteur(' + c.id + ')">Supprimer</button>'
+                    + '</td>'
                     + '</tr>';
             }).join('')
             + '</tbody></table>';
@@ -822,11 +933,282 @@
         }
     }
 
+    // --- NOUVELLES FONCTIONS CRUD FRONTAL ---
+
+    // CRUD UTILISATEURS
+    async function ajouterUser() {
+        var prenom = document.getElementById('add-user-prenom').value.trim();
+        var nom = document.getElementById('add-user-nom').value.trim();
+        var email = document.getElementById('add-user-email').value.trim();
+        var role = document.getElementById('add-user-role').value;
+        if (!prenom || !nom || !email) { afficherToast('Veuillez remplir tous les champs'); return; }
+        
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_USER', { id: 0, prenom: prenom, nom: nom, email: email, role: role }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            document.getElementById('add-user-prenom').value = '';
+            document.getElementById('add-user-nom').value = '';
+            document.getElementById('add-user-email').value = '';
+            chargerUsers();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    async function modifierUser(id, oldPrenom, oldNom, oldEmail, oldRole) {
+        var prenom = prompt('Nouveau prénom :', oldPrenom);
+        if (prenom === null) return;
+        var nom = prompt('Nouveau nom :', oldNom);
+        if (nom === null) return;
+        var email = prompt('Nouvel email :', oldEmail);
+        if (email === null) return;
+        var role = prompt('Nouveau rôle (utilisateur/programmeur) :', oldRole);
+        if (role === null) return;
+        
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.UPDATE_USER', { id: id, prenom: prenom.trim(), nom: nom.trim(), email: email.trim(), role: role.trim() }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            chargerUsers();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    async function supprimerUser(id) {
+        if (!confirm('Supprimer l\'utilisateur #' + id + ' ?')) return;
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.DELETE_USER', { id: id }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            chargerUsers();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    // CRUD PARCELLES
+    async function ajouterParcelle() {
+        var nom = document.getElementById('add-parcelle-nom').value.trim();
+        var surface = parseFloat(document.getElementById('add-parcelle-surface').value);
+        var sol = document.getElementById('add-parcelle-sol').value.trim();
+        var dateP = document.getElementById('add-parcelle-date').value;
+        if (!nom || isNaN(surface) || !sol || !dateP) { afficherToast('Veuillez remplir tous les champs'); return; }
+
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_PARCELLE', { id: 0, nom: nom, surface: surface, type_sol: sol, date_plantation: dateP, id_jardin: 1 }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            document.getElementById('add-parcelle-nom').value = '';
+            document.getElementById('add-parcelle-surface').value = '';
+            document.getElementById('add-parcelle-sol').value = '';
+            chargerDashboardAdmin();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    async function modifierParcelle(id, oldNom, oldSurf, oldSol) {
+        var nom = prompt('Nouveau nom :', oldNom);
+        if (nom === null) return;
+        var surfStr = prompt('Nouvelle surface :', oldSurf);
+        if (surfStr === null) return;
+        var sol = prompt('Nouveau type de sol :', oldSol);
+        if (sol === null) return;
+
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.UPDATE_PARCELLE', { id: id, nom: nom.trim(), surface: parseFloat(surfStr), type_sol: sol.trim(), date_plantation: '', id_jardin: 1 }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            chargerDashboardAdmin();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    // CRUD PLANTES
+    async function chargerPlantes() {
+        var tbody = document.getElementById('tbody-plantes');
+        tbody.innerHTML = '<tr><td colspan="4" class="message">Chargement...</td></tr>';
+        try {
+            var raw = extraireCorps(await envoyerCommande('CHAT.SELECT_PLANTS', {}));
+            var plantes = Array.isArray(raw) ? raw : [];
+            if (plantes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="message">Aucune plante.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = plantes.map(function(pStr) {
+                // pStr format: "ID: 1 | Nom: Tomate | Espece: Solanum lycopersicum"
+                var parts = pStr.split('|');
+                var id = parseInt(parts[0].replace('ID:', '').trim());
+                var nom = parts[1].replace('Nom:', '').trim();
+                var esp = parts[2].replace('Espece:', '').trim();
+                return '<tr>'
+                    + '<td>' + id + '</td>'
+                    + '<td><strong>' + nom + '</strong></td>'
+                    + '<td>' + esp + '</td>'
+                    + '<td class="action-cell"><button class="btn-delete" onclick="supprimerPlante(' + id + ')">Supprimer</button></td>'
+                    + '</tr>';
+            }).join('');
+        } catch(e) {
+            tbody.innerHTML = '<tr><td colspan="4" class="message">Erreur.</td></tr>';
+        }
+    }
+
+    async function ajouterPlante() {
+        var nom = document.getElementById('add-plante-nom').value.trim();
+        var esp = document.getElementById('add-plante-espece').value.trim();
+        if (!nom || !esp) { afficherToast('Veuillez remplir tous les champs'); return; }
+
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_PLANT', { name: nom, species: esp }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            document.getElementById('add-plante-nom').value = '';
+            document.getElementById('add-plante-espece').value = '';
+            chargerPlantes();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    async function supprimerPlante(id) {
+        if (!confirm('Supprimer la plante #' + id + ' ?\n\n(Note BDD : Les IDs supprimés ne sont pas réattribués pour garantir l\'intégrité des données, c\'est un comportement standard).')) return;
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.DELETE_PLANT', { id: id }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            chargerPlantes();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    // CRUD CAPTEURS
+    async function ajouterCapteur() {
+        var ref = document.getElementById('add-cap-ref').value.trim();
+        var type = document.getElementById('add-cap-type').value.trim();
+        var modele = document.getElementById('add-cap-modele').value.trim();
+        var min = parseFloat(document.getElementById('add-cap-min').value);
+        var max = parseFloat(document.getElementById('add-cap-max').value);
+        if (!ref || !type || !modele || isNaN(min) || isNaN(max)) {
+            afficherToast('Veuillez remplir tous les champs'); return;
+        }
+        
+        if (min > max) {
+            afficherToast("Erreur : le seuil minimum ne peut pas être supérieur au seuil maximum");
+            return;
+        }
+
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.AJOUTER_CAPTEUR_AVEC_SEUIL', {
+                reference: ref, type: type, modele: modele, actif: true,
+                id_parcelle: parcelleSelectionnee, seuil_min: min, seuil_max: max
+            }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            
+            document.getElementById('add-cap-ref').value = '';
+            document.getElementById('add-cap-type').value = '';
+            document.getElementById('add-cap-modele').value = '';
+            document.getElementById('add-cap-min').value = '';
+            document.getElementById('add-cap-max').value = '';
+            
+            // Recharger les capteurs de la parcelle courante
+            var capteurs = extraireCorps(await envoyerCommande('CHAT.SELECT_CAPTEURS_PARCELLE', { id: parcelleSelectionnee }));
+            afficherCapteurs(Array.isArray(capteurs) ? capteurs : []);
+            chargerDashboardAdmin(); // Pour maj le count
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
+    async function supprimerCapteur(id) {
+        if (!confirm('Supprimer ce capteur et ses relevés ?')) return;
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.DELETE_CAPTEUR', { id: id }));
+            if (res.error) throw new Error(res.error);
+            afficherToast(res.message);
+            var capteurs = extraireCorps(await envoyerCommande('CHAT.SELECT_CAPTEURS_PARCELLE', { id: parcelleSelectionnee }));
+            afficherCapteurs(Array.isArray(capteurs) ? capteurs : []);
+            chargerDashboardAdmin();
+        } catch(e) { afficherToast('Erreur : ' + e.message); }
+    }
+
     document.getElementById('login-email').addEventListener('keydown', function(e) {
         if (e.key === 'Enter') doLogin();
     });
 
     connecterWS();
+
+    // -- LOGIQUE INSCRIPTION --
+    function afficherInscription() {
+        document.getElementById('login-box-inner').style.display = 'none';
+        document.getElementById('register-box-inner').style.display = 'block';
+        document.getElementById('reg-error').style.display = 'none';
+        document.getElementById('reg-success').style.display = 'none';
+    }
+
+    function afficherLogin() {
+        document.getElementById('register-box-inner').style.display = 'none';
+        document.getElementById('login-box-inner').style.display = 'block';
+    }
+
+    async function creerCompte() {
+        var prenom = document.getElementById('reg-prenom').value.trim();
+        var nom = document.getElementById('reg-nom').value.trim();
+        var email = document.getElementById('reg-email').value.trim();
+        var errDiv = document.getElementById('reg-error');
+        var succDiv = document.getElementById('reg-success');
+        errDiv.style.display = 'none';
+        succDiv.style.display = 'none';
+
+        if (!prenom || !nom || !email) {
+            errDiv.textContent = 'Veuillez remplir tous les champs.';
+            errDiv.style.display = 'block';
+            return;
+        }
+        if (!wsConnecte) {
+            errDiv.textContent = 'Serveur non connecté.';
+            errDiv.style.display = 'block';
+            return;
+        }
+
+        try {
+            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_USER', { 
+                id: 0, prenom: prenom, nom: nom, email: email, role: 'utilisateur' 
+            }));
+            if (res.error) {
+                errDiv.textContent = res.error;
+                errDiv.style.display = 'block';
+                return;
+            }
+            succDiv.textContent = 'Compte créé avec succès ! Vous allez recevoir un email de bienvenue.';
+            succDiv.style.display = 'block';
+            
+            // Revenir au login après 2 secondes
+            setTimeout(function() {
+                document.getElementById('reg-prenom').value = '';
+                document.getElementById('reg-nom').value = '';
+                document.getElementById('reg-email').value = '';
+                document.getElementById('login-email').value = email;
+                afficherLogin();
+            }, 2500);
+
+        } catch(e) {
+            errDiv.textContent = 'Erreur : ' + e.message;
+            errDiv.style.display = 'block';
+        }
+    }
+
+    // Auto-login si la session existe et que la connexion est prête
+    function restaurerNavigationHash() {
+        if (location.hash !== '#dashboard') return;
+        if (!document.getElementById('login').classList.contains('active')) return;
+        var savedEmail = sessionStorage.getItem('userEmail');
+        if (savedEmail && wsConnecte) {
+            doLogin(savedEmail);
+        }
+    }
+
+    window.addEventListener('hashchange', restaurerNavigationHash);
+
+    var checkWsTimer = setInterval(function() {
+        if (wsConnecte) {
+            clearInterval(checkWsTimer);
+            var savedEmail = sessionStorage.getItem('userEmail');
+            if (savedEmail) {
+                doLogin(savedEmail);
+            } else {
+                restaurerNavigationHash();
+            }
+        }
+    }, 500);
 </script>
 </body>
 </html>
