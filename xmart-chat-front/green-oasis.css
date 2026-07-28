@@ -1,0 +1,127 @@
+/* Green Oasis – distinctive front‑end styling */
+:root {
+  /* Palette */
+  --c-bg-primary: #2c5f2d;   /* terre profonde */
+  --c-bg-card:    #ffffff;   /* cartes */
+  --c-accent:    #a4c639;   /* vert frais – hover */
+  --c-cta:       #f5e6a9;   /* jaune miel – bouton principal */
+  --c-cta-text:  #2c5f2d;   /* texte du CTA */
+  --c-alert:     #c62828;   /* rouge alertes */
+  --c-success:   #2e7d32;   /* vert succès */
+  --c-border:    #8c6d54;   /* écorce – séparateurs */
+  --c-text-light:#ffffff;   /* texte sur fond sombre */
+  --c-text-dark: #2c5f2d;   /* texte sur fond clair */
+
+  /* Typography */
+  --font-display: 'Playfair Display', serif;  /* titres */
+  --font-body:    'Inter', sans-serif;      /* corps */
+  --font-mono:    'Space Mono', monospace; /* utilitaire */
+}
+
+/* ── Base ─────────────────────────────────────── */
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--c-bg-primary);
+  color: var(--c-text-light);
+}
+
+/* ── Navbar ─────────────────────────────────── */
+.navbar {
+  background: var(--c-bg-primary);
+  color: var(--c-text-light);
+}
+
+/* ── Login / Register Boxes ─────────────────── */
+#login, #login .login-box {
+  background: var(--c-bg-primary);
+}
+.login-box {
+  background: var(--c-bg-card);
+  color: var(--c-text-dark);
+  border-radius: 10px;
+}
+.login-box h1 {
+  color: var(--c-success);
+}
+
+/* ── Buttons – signature leaf animation ─────── */
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  transition: transform .12s ease, background .12s ease;
+}
+
+.leaf {
+  background: var(--c-cta);
+  color: var(--c-cta-text);
+}
+.leaf:hover {
+  transform: translateY(-2px);
+}
+.leaf::after {
+  content: '';
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  width: 12px;
+  height: 12px;
+  background: url('data:image/svg+xml,<svg viewBox="0 0 24 24" fill="%23a4c639"><path d="M12 2C8 6 6 12 12 22c6-10 4-16 0-20z"/></svg>') no-repeat center;
+  background-size: contain;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity .2s, transform .2s;
+}
+.leaf:hover::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Cards ─────────────────────────────────────── */
+.card {
+  background: var(--c-bg-card);
+  border-left: 4px solid var(--c-accent);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+  transition: box-shadow .12s ease, transform .12s ease;
+}
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  transform: translateY(-2px);
+}
+
+/* ── Stats (dashboard numbers) ───────────────── */
+.stat {
+  background: var(--c-bg-card);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+}
+.stat .chiffre { color: var(--c-success); font-weight: bold; }
+
+/* ── Tables ─────────────────────────────────────── */
+.tableau-wrap {
+  background: var(--c-bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+}
+
+table { width: 100%; border-collapse: collapse; }
+th { background: #e3f2fd; color: #1565c0; padding: .6rem .8rem; }
+
+td { padding: .6rem .8rem; border-bottom: 1px solid #f0f0f0; }
+
+/* ── Reduced‑motion respect ───────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

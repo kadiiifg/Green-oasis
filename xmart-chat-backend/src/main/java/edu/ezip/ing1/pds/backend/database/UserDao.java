@@ -4,18 +4,27 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import edu.ezip.ing1.pds.backend.util.PasswordUtil;
+
 public class UserDao {
 
     // ILYAS — LOGIN : retourne "prenom|nom|role|email" si email trouvé, null sinon
-    public static String login(String email) {
+    public static String login(String email, String password) {
         Connection conn = null;
         try {
             conn = DataSource.getConnection();
             PreparedStatement ps = conn.prepareStatement(
-                    "SELECT prenom, nom, role, email FROM users WHERE email = ?");
+                    "SELECT prenom, nom, role, email, password_hash FROM users WHERE email = ?");
             ps.setString(1, email);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
+                String storedHash = rs.getString("password_hash");
+                if (!PasswordUtil.verify(password, storedHash)) {
+                    // Password does not match
+                    rs.close();
+                    ps.close();
+                    return null;
+                }
                 String result = rs.getString("prenom") + "|" + rs.getString("nom") + "|" + rs.getString("role") + "|" + rs.getString("email");
                 rs.close();
                 ps.close();
@@ -56,8 +65,8 @@ public class UserDao {
         return result;
     }
 
-    // INSERT — Créer un utilisateur (admin only ou auto-inscription)
-    public static String insert(String prenom, String nom, String email, String role) {
+    // INSERT — Créer un utilisateur (admin only ou auto‑inscription)
+    public static String insert(String prenom, String nom, String email, String role, String password) {
         Connection conn = null;
         try {
             conn = DataSource.getConnection();
@@ -74,12 +83,16 @@ public class UserDao {
             rs.close();
             check.close();
 
+            // Hash the password
+            String passwordHash = PasswordUtil.hash(password);
+
             PreparedStatement ps = conn.prepareStatement(
-                    "INSERT INTO users (prenom, nom, email, role) VALUES (?, ?, ?, ?)");
+                    "INSERT INTO users (prenom, nom, email, role, password_hash) VALUES (?, ?, ?, ?, ?)");
             ps.setString(1, prenom);
             ps.setString(2, nom);
             ps.setString(3, email);
             ps.setString(4, role);
+            ps.setString(5, passwordHash);
             ps.executeUpdate();
             ps.close();
             return "OK";
@@ -92,7 +105,7 @@ public class UserDao {
     }
 
     // UPDATE — Modifier un utilisateur (admin only)
-    public static String update(int id, String prenom, String nom, String email, String role) {
+    public static String update(int id, String prenom, String nom, String email, String role, String password) {
         Connection conn = null;
         try {
             conn = DataSource.getConnection();
@@ -110,13 +123,27 @@ public class UserDao {
             rs.close();
             check.close();
 
-            PreparedStatement ps = conn.prepareStatement(
-                    "UPDATE users SET prenom = ?, nom = ?, email = ?, role = ? WHERE id_user = ?");
+            String sql;
+            boolean changePassword = password != null && !password.isEmpty();
+            if (changePassword) {
+                sql = "UPDATE users SET prenom = ?, nom = ?, email = ?, role = ?, password_hash = ? WHERE id_user = ?";
+            } else {
+                sql = "UPDATE users SET prenom = ?, nom = ?, email = ?, role = ? WHERE id_user = ?";
+            }
+            PreparedStatement ps = conn.prepareStatement(sql);
             ps.setString(1, prenom);
             ps.setString(2, nom);
             ps.setString(3, email);
             ps.setString(4, role);
-            ps.setInt(5, id);
+            int paramIndex = 5;
+            if (changePassword) {
+                String passwordHash = PasswordUtil.hash(password);
+                ps.setString(5, passwordHash);
+                paramIndex = 6;
+                ps.setInt(paramIndex, id);
+            } else {
+                ps.setInt(5, id);
+            }
             int lignes = ps.executeUpdate();
             ps.close();
             return lignes > 0 ? "OK" : "NOT_FOUND";

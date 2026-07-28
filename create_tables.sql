@@ -10,11 +10,12 @@ CREATE TABLE IF NOT EXISTS plants (
 );
 
 CREATE TABLE IF NOT EXISTS users (
-    id_user   INT AUTO_INCREMENT PRIMARY KEY,
-    prenom    VARCHAR(100)  NOT NULL,
-    nom       VARCHAR(100)  NOT NULL,
-    email     VARCHAR(100)  NOT NULL UNIQUE,
-    role      ENUM('utilisateur', 'programmeur') DEFAULT 'utilisateur'
+    id_user       INT AUTO_INCREMENT PRIMARY KEY,
+    prenom        VARCHAR(100)  NOT NULL,
+    nom           VARCHAR(100)  NOT NULL,
+    email         VARCHAR(100)  NOT NULL UNIQUE,
+    role          ENUM('utilisateur', 'programmeur') DEFAULT 'utilisateur',
+    password_hash VARCHAR(255) NOT NULL UNIQUE
 );
 
 CREATE TABLE IF NOT EXISTS JARDIN (
@@ -109,12 +110,12 @@ CREATE TABLE IF NOT EXISTS abonnes (
     date_abonne DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO users (prenom, nom, email, role) VALUES
-    ('Ilyas',  'Kadi',     'ilyas@greenoasis.fr',  'programmeur'),
-    ('Amine',  'Brahim',   'amine@greenoasis.fr',  'programmeur'),
-    ('Yahya',  'El Fassi', 'yahya@greenoasis.fr',  'programmeur'),
-    ('Alice',  'Martin',   'alice@greenoasis.fr',  'utilisateur'),
-    ('Bob',    'Durand',   'bob@greenoasis.fr',    'utilisateur');
+INSERT INTO users (prenom, nom, email, role, password_hash) VALUES
+    ('Ilyas',  'Kadi',     'ilyas@greenoasis.fr',  'programmeur', '$2a$12$VCXyGbDKIcQECYhZGVpNQeIMX0bKE97Fd46ZbE5cLS3Pz6c2fG6qm'),
+    ('Amine',  'Brahim',   'amine@greenoasis.fr',  'programmeur', '$2a$12$6G8B6rjK5v2NmhcW2kP0GeJXeFjhQwNhoXqGZq1pAfoOD0m/4KfGW'),
+    ('Yahya',  'El Fassi', 'yahya@greenoasis.fr',  'programmeur', '$2a$12$bT9p9f0YEFb2qLxnDrxIveHouKcZcBaf6cQbwxONVfU69bUb0g1Ie'),
+    ('Alice',  'Martin',   'alice@greenoasis.fr',  'utilisateur', '$2a$12$K9ZcV0LukF9/EI6Dk1uhUeOdNAGU1n7S6BLbZ2VZiEHoVZ3gn9s2W'),
+    ('Bob',    'Durand',   'bob@greenoasis.fr',    'utilisateur', '$2a$12$L8Jq9eVfErc78nBzYc2qyueOaOPGZzP.sP6gUdvyk8D5pYZdw6Hca');
 
 INSERT INTO JARDIN (nom, adresse, date_creation, superficie) VALUES
     ('Jardin Nord', '12 rue des Lilas, Créteil', '2024-01-01', 800.00);
@@ -146,9 +147,3 @@ INSERT INTO abonnes (email, active) VALUES
     ('yahya@greenoasis.fr',  TRUE),
     ('alice@greenoasis.fr',  TRUE),
     ('bob@greenoasis.fr',    TRUE);
-
-INSERT INTO cultiver (id_parcelle, id_plantes) VALUES
-    (1, 1),
-    (1, 2),
-    (1, 3),
-    (2, 1);

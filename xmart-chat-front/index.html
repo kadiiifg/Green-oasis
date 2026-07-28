@@ -5,279 +5,279 @@
     <title>Green Oasis</title>
 
     <style>
-        html { height: 100%; }
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: #f0f0f0;
-            min-height: 100vh;
-        }
+    html { height: 100%; }
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f0f0f0;
+        min-height: 100vh;
+    }
 
-        .page { display: none !important; }
-        .page.active { display: block !important; }
-#login.active { display: flex !important; }
+    .page { display: none !important; }
+    .page.active { display: block !important; }
+    #login.active { display: flex !important; }
 
-        /* LOGIN */
-        #login {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: #2e7d32;
-        }
+    /* LOGIN */
+    #login {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #2e7d32;
+    }
 
-        .login-box {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            width: 320px;
-            text-align: center;
-        }
+    .login-box {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        width: 320px;
+        text-align: center;
+    }
 
-        .login-box h1 { color: #2e7d32; margin-bottom: 20px; }
+    .login-box h1 { color: #2e7d32; margin-bottom: 20px; }
 
-        .login-box input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-            font-size: 14px;
-        }
+    .login-box input {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
 
-        .login-box button {
-            width: 100%;
-            padding: 10px;
-            background: #2e7d32;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
-            cursor: pointer;
-        }
+    .login-box button {
+        width: 100%;
+        padding: 10px;
+        background: #2e7d32;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        cursor: pointer;
+    }
 
-        .login-box button:hover { background: #1b5e20; }
+    .login-box button:hover { background: #1b5e20; }
 
-        #login-error {
-            color: red;
-            font-size: 13px;
-            margin-top: 10px;
-            display: none;
-        }
+    #login-error {
+        color: red;
+        font-size: 13px;
+        margin-top: 10px;
+        display: none;
+    }
 
-        #ws-status {
-            font-size: 12px;
-            color: #888;
-            margin-top: 12px;
-        }
+    #ws-status {
+        font-size: 12px;
+        color: #888;
+        margin-top: 12px;
+    }
 
-        /* NAVBAR */
-        .navbar {
-            background: #2e7d32;
-            color: white;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    /* NAVBAR */
+    .navbar {
+        background: #2e7d32;
+        color: white;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
 
-        .navbar.admin { background: #1565c0; }
+    .navbar.admin { background: #1565c0; }
 
-        .navbar h2 { margin: 0; font-size: 18px; }
+    .navbar h2 { margin: 0; font-size: 18px; }
 
-        .navbar button {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: none;
-            padding: 6px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 13px;
-        }
+    .navbar button {
+        background: rgba(255,255,255,0.2);
+        color: white;
+        border: none;
+        padding: 6px 14px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+    }
 
-        .navbar button:hover { background: rgba(255,255,255,0.35); }
+    .navbar button:hover { background: rgba(255,255,255,0.35); }
 
-        /* CONTENU */
-        .contenu {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
+    /* CONTENU */
+    .contenu {
+        max-width: 900px;
+        margin: 30px auto;
+        padding: 0 20px;
+    }
 
-        h3 { color: #333; margin-bottom: 15px; }
+    h3 { color: #333; margin-bottom: 15px; }
 
-        /* CARDS PARCELLES */
-        .grille {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 14px;
-            margin-bottom: 24px;
-        }
+    /* CARDS PARCELLES */
+    .grille {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+    }
 
-        .card {
-            background: white;
-            border-radius: 8px;
-            padding: 16px;
-            border-left: 4px solid #2e7d32;
-            cursor: pointer;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-        }
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 16px;
+        border-left: 4px solid #2e7d32;
+        cursor: pointer;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
 
-        .card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
-        .card.alerte { border-left-color: #c62828; }
-        .card h4 { margin: 0 0 6px 0; font-size: 15px; }
-        .card p { margin: 0; font-size: 13px; color: #666; }
+    .card:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+    .card.alerte { border-left-color: #c62828; }
+    .card h4 { margin: 0 0 6px 0; font-size: 15px; }
+    .card p { margin: 0; font-size: 13px; color: #666; }
 
-        /* TABLEAU */
-        .tableau-wrap {
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-        }
+    /* TABLEAU */
+    .tableau-wrap {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
 
-        table { width: 100%; border-collapse: collapse; }
-        th {
-            background: #e3f2fd;
-            padding: 10px 14px;
-            text-align: left;
-            font-size: 13px;
-            color: #1565c0;
-        }
-        td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
-        tr:last-child td { border-bottom: none; }
-        tr:hover td { background: #fafafa; }
+    table { width: 100%; border-collapse: collapse; }
+    th {
+        background: #e3f2fd;
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 13px;
+        color: #1565c0;
+    }
+    td { padding: 10px 14px; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafafa; }
 
-        /* TABS */
-        .tabs { display: flex; gap: 6px; margin-bottom: 20px; }
-        .tab {
-            padding: 8px 18px;
-            border: none;
-            border-radius: 6px;
-            background: #e0e0e0;
-            color: #555;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .tab.active { background: #1565c0; color: white; }
-        .tab-contenu { display: none; }
-        .tab-contenu.active { display: block; }
+    /* TABS */
+    .tabs { display: flex; gap: 6px; margin-bottom: 20px; }
+    .tab {
+        padding: 8px 18px;
+        border: none;
+        border-radius: 6px;
+        background: #e0e0e0;
+        color: #555;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .tab.active { background: #1565c0; color: white; }
+    .tab-contenu { display: none; }
+    .tab-contenu.active { display: block; }
 
-        /* STATS */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 24px;
-        }
+    /* STATS */
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 24px;
+    }
 
-        .stat {
-            background: white;
-            border-radius: 8px;
-            padding: 16px;
-            text-align: center;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-        }
+    .stat {
+        background: white;
+        border-radius: 8px;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
 
-        .stat .chiffre { font-size: 28px; font-weight: bold; color: #2e7d32; }
-        .stat .label { font-size: 12px; color: #888; margin-top: 4px; }
+    .stat .chiffre { font-size: 28px; font-weight: bold; color: #2e7d32; }
+    .stat .label { font-size: 12px; color: #888; margin-top: 4px; }
 
-        /* DETAIL */
-        .detail-info {
-            background: white;
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-        }
+    /* DETAIL */
+    .detail-info {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 16px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
 
-        .detail-info p { margin: 6px 0; font-size: 14px; }
-        .detail-info strong { color: #333; }
+    .detail-info p { margin: 6px 0; font-size: 14px; }
+    .detail-info strong { color: #333; }
 
-        .btn-retour {
-            background: #e0e0e0;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-        .btn-retour:hover { background: #bdbdbd; }
+    .btn-retour {
+        background: #e0e0e0;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+    .btn-retour:hover { background: #bdbdbd; }
 
-        .btn-danger {
-            background: #c62828;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            margin-top: 10px;
-        }
-        .btn-danger:hover { background: #b71c1c; }
+    .btn-danger {
+        background: #c62828;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+    .btn-danger:hover { background: #b71c1c; }
 
-        .btn-edit {
-            background: #1565c0;
-            color: white;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        .btn-edit:hover { background: #0d47a1; }
+    .btn-edit {
+        background: #1565c0;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+    }
+    .btn-edit:hover { background: #0d47a1; }
 
-        .tag {
-            display: inline-block;
-            background: #e8f5e9;
-            color: #2e7d32;
-            border-radius: 20px;
-            padding: 3px 10px;
-            font-size: 13px;
-            margin: 3px;
-        }
+    .tag {
+        display: inline-block;
+        background: #e8f5e9;
+        color: #2e7d32;
+        border-radius: 20px;
+        padding: 3px 10px;
+        font-size: 13px;
+        margin: 3px;
+    }
 
-        .badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 10px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-        .badge.ok { background: #e8f5e9; color: #2e7d32; }
-        .badge.alerte { background: #ffebee; color: #c62828; }
+    .badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 10px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+    .badge.ok { background: #e8f5e9; color: #2e7d32; }
+    .badge.alerte { background: #ffebee; color: #c62828; }
 
-        .message { text-align: center; color: #888; padding: 20px; font-size: 14px; }
+    .message { text-align: center; color: #888; padding: 20px; font-size: 14px; }
 
-        /* TOAST */
-        #toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: #333;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 14px;
-            display: none;
-            z-index: 999;
-        }
+    /* TOAST */
+    #toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #333;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        display: none;
+        z-index: 999;
+    }
 
-        /* FORMULAIRES & MODALES */
-        .form-panel { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ddd; }
-        .form-group { margin-bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .form-group input, .form-group select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; flex: 1; min-width: 150px; }
-        .btn-add { background: #2e7d32; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; }
-        .btn-add:hover { background: #1b5e20; }
-        .btn-save { background: #ff9800; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
-        .btn-save:hover { background: #e68a00; }
-        .btn-delete { background: #c62828; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
-        .btn-delete:hover { background: #b71c1c; }
-        .action-cell { white-space: nowrap; }
+    /* FORMULAIRES & MODALES */
+    .form-panel { background: #f9f9f9; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ddd; }
+    .form-group { margin-bottom: 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .form-group input, .form-group select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; flex: 1; min-width: 150px; }
+    .btn-add { background: #2e7d32; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; }
+    .btn-add:hover { background: #1b5e20; }
+    .btn-save { background: #ff9800; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .btn-save:hover { background: #e68a00; }
+    .btn-delete { background: #c62828; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .btn-delete:hover { background: #b71c1c; }
+    .action-cell { white-space: nowrap; }
     </style>
 </head>
 <body>
@@ -287,6 +287,7 @@
     <div class="login-box" id="login-box-inner">
         <h1>🌿 Green Oasis</h1>
         <input type="email" id="login-email" placeholder="votre@email.fr" />
+        <input type="password" id="login-password" placeholder="Mot de passe" />
         <button onclick="doLogin()">Se connecter</button>
         <p style="margin-top: 15px; font-size: 13px;">
             <a href="#" onclick="afficherInscription()" style="color: #c8e6c9; text-decoration: underline;">Créer un compte</a>
@@ -294,12 +295,13 @@
         <div id="login-error"></div>
         <div id="ws-status">Connexion au serveur...</div>
     </div>
-    
+
     <div class="login-box" id="register-box-inner" style="display: none;">
         <h1>📝 Inscription</h1>
         <input type="text" id="reg-prenom" placeholder="Prénom" />
         <input type="text" id="reg-nom" placeholder="Nom" />
         <input type="email" id="reg-email" placeholder="votre@email.fr" />
+        <input type="password" id="reg-password" placeholder="Mot de passe" />
         <button onclick="creerCompte()">S'inscrire</button>
         <p style="margin-top: 15px; font-size: 13px;">
             <a href="#" onclick="afficherLogin()" style="color: #c8e6c9; text-decoration: underline;">Retour à la connexion</a>
@@ -432,6 +434,7 @@
                         <input type="text" id="add-user-prenom" placeholder="Prénom" />
                         <input type="text" id="add-user-nom" placeholder="Nom" />
                         <input type="email" id="add-user-email" placeholder="Email" />
+                        <input type="password" id="add-user-password" placeholder="Mot de passe" />
                         <select id="add-user-role">
                             <option value="utilisateur">Utilisateur</option>
                             <option value="programmeur">Programmeur (Admin)</option>
@@ -621,11 +624,17 @@
 
     async function doLogin(autoEmail = null) {
         var email = autoEmail || document.getElementById('login-email').value.trim();
+        var password = document.getElementById('login-password').value;
         var errDiv = document.getElementById('login-error');
         errDiv.style.display = 'none';
 
         if (!email) {
             errDiv.textContent = 'Entrez votre email.';
+            errDiv.style.display = 'block';
+            return;
+        }
+        if (!password) {
+            errDiv.textContent = 'Entrez votre mot de passe.';
             errDiv.style.display = 'block';
             return;
         }
@@ -636,14 +645,14 @@
         }
 
         try {
-            var reponse = extraireCorps(await envoyerCommande('CHAT.LOGIN', { email: email }));
+            var reponse = extraireCorps(await envoyerCommande('CHAT.LOGIN', { email: email, password: password }));
             if (reponse.error) {
                 errDiv.textContent = reponse.error;
                 errDiv.style.display = 'block';
                 return;
             }
             utilisateurCourant = reponse;
-            
+
             // Persistance login
             sessionStorage.setItem('userEmail', reponse.email);
             sessionStorage.setItem('userRole', reponse.role);
@@ -665,6 +674,7 @@
         sessionStorage.removeItem('userEmail');
         sessionStorage.removeItem('userRole');
         document.getElementById('login-email').value = '';
+        document.getElementById('login-password').value = '';
         location.hash = '';
         afficherPage('login');
         afficherLogin(); // S'assurer qu'on affiche bien la vue login et non register
@@ -699,7 +709,7 @@
                 card.className = 'card' + (p.nb_alertes > 0 ? ' alerte' : '');
                 card.innerHTML = '<h4>' + p.nom + '</h4>'
                     + '<p>' + p.surface + ' m² · ' + p.type_sol + '</p>'
-                    + '<p style="margin-top:8px">'
+                    + '<p style="margin-top:8px>'
                     + (p.nb_alertes > 0
                         ? '<span class="badge alerte">⚠️ Alerte</span>'
                         : '<span class="badge ok">✅ Normale</span>')
@@ -777,7 +787,7 @@
                 + '<td>' + (p.nb_alertes > 0
                     ? '<span class="badge alerte">⚠️ ' + p.nb_alertes + '</span>'
                     : '<span class="badge ok">✅ 0</span>') + '</td>'
-                + '<td class="action-cell">'
+                + '<td class="action-cell'>
                 + '<button class="btn-edit" onclick="chargerDetailAdmin(' + p.id + ',\'' + p.nom + '\')">Détail</button> '
                 + '<button class="btn-save" onclick="modifierParcelle(' + p.id + ',\'' + p.nom + '\',' + p.surface + ',\'' + p.type_sol + '\')">Modifier</button> '
                 + '<button class="btn-delete" onclick="confirmerSuppression(' + p.id + ')">Supprimer</button>'
@@ -800,7 +810,7 @@
                 + '<td><strong>' + u.nom + '</strong></td>'
                 + '<td>' + u.email + '</td>'
                 + '<td>' + u.role + '</td>'
-                + '<td class="action-cell">'
+                + '<td class="action-cell'>
                 + '<button class="btn-save" onclick="modifierUser(' + u.id + ',\'' + u.prenom + '\',\'' + u.nom + '\',\'' + u.email + '\',\'' + u.role + '\')">Modifier</button> '
                 + '<button class="btn-delete" onclick="supprimerUser(' + u.id + ')">Supprimer</button>'
                 + '</td>';
@@ -865,7 +875,7 @@
                     + '<td>' + (c.actif ? '✅' : '❌') + '</td>'
                     + '<td>' + c.seuil_min + '</td>'
                     + '<td>' + c.seuil_max + '</td>'
-                    + '<td class="action-cell">'
+                    + '<td class="action-cell'>
                     + '<button class="btn-edit" onclick="modifierSeuil(' + c.id + ',' + c.seuil_min + ',' + c.seuil_max + ')">Modifier seuil</button> '
                     + '<button class="btn-delete" onclick="supprimerCapteur(' + c.id + ')">Supprimer</button>'
                     + '</td>'
@@ -940,16 +950,18 @@
         var prenom = document.getElementById('add-user-prenom').value.trim();
         var nom = document.getElementById('add-user-nom').value.trim();
         var email = document.getElementById('add-user-email').value.trim();
+        var password = document.getElementById('add-user-password').value;
         var role = document.getElementById('add-user-role').value;
-        if (!prenom || !nom || !email) { afficherToast('Veuillez remplir tous les champs'); return; }
-        
+        if (!prenom || !nom || !email || !password) { afficherToast('Veuillez remplir tous les champs'); return; }
+
         try {
-            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_USER', { id: 0, prenom: prenom, nom: nom, email: email, role: role }));
+            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_USER', { id: 0, prenom: prenom, nom: nom, email: email, role: role, password: password }));
             if (res.error) throw new Error(res.error);
             afficherToast(res.message);
             document.getElementById('add-user-prenom').value = '';
             document.getElementById('add-user-nom').value = '';
             document.getElementById('add-user-email').value = '';
+            document.getElementById('add-user-password').value = '';
             chargerUsers();
         } catch(e) { afficherToast('Erreur : ' + e.message); }
     }
@@ -963,9 +975,12 @@
         if (email === null) return;
         var role = prompt('Nouveau rôle (utilisateur/programmeur) :', oldRole);
         if (role === null) return;
-        
+        var password = prompt('Nouveau mot de passe (laisser vide pour garder actuel) :', '');
+
         try {
-            var res = extraireCorps(await envoyerCommande('CHAT.UPDATE_USER', { id: id, prenom: prenom.trim(), nom: nom.trim(), email: email.trim(), role: role.trim() }));
+            var payload = { id: id, prenom: prenom.trim(), nom: nom.trim(), email: email.trim(), role: role.trim() };
+            if (password && password.length > 0) payload.password = password;
+            var res = extraireCorps(await envoyerCommande('CHAT.UPDATE_USER', payload));
             if (res.error) throw new Error(res.error);
             afficherToast(res.message);
             chargerUsers();
@@ -1081,7 +1096,7 @@
         if (!ref || !type || !modele || isNaN(min) || isNaN(max)) {
             afficherToast('Veuillez remplir tous les champs'); return;
         }
-        
+
         if (min > max) {
             afficherToast("Erreur : le seuil minimum ne peut pas être supérieur au seuil maximum");
             return;
@@ -1094,13 +1109,13 @@
             }));
             if (res.error) throw new Error(res.error);
             afficherToast(res.message);
-            
+
             document.getElementById('add-cap-ref').value = '';
             document.getElementById('add-cap-type').value = '';
             document.getElementById('add-cap-modele').value = '';
             document.getElementById('add-cap-min').value = '';
             document.getElementById('add-cap-max').value = '';
-            
+
             // Recharger les capteurs de la parcelle courante
             var capteurs = extraireCorps(await envoyerCommande('CHAT.SELECT_CAPTEURS_PARCELLE', { id: parcelleSelectionnee }));
             afficherCapteurs(Array.isArray(capteurs) ? capteurs : []);
@@ -1123,6 +1138,9 @@
     document.getElementById('login-email').addEventListener('keydown', function(e) {
         if (e.key === 'Enter') doLogin();
     });
+    document.getElementById('login-password').addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') doLogin();
+    });
 
     connecterWS();
 
@@ -1143,12 +1161,13 @@
         var prenom = document.getElementById('reg-prenom').value.trim();
         var nom = document.getElementById('reg-nom').value.trim();
         var email = document.getElementById('reg-email').value.trim();
+        var password = document.getElementById('reg-password').value;
         var errDiv = document.getElementById('reg-error');
         var succDiv = document.getElementById('reg-success');
         errDiv.style.display = 'none';
         succDiv.style.display = 'none';
 
-        if (!prenom || !nom || !email) {
+        if (!prenom || !nom || !email || !password) {
             errDiv.textContent = 'Veuillez remplir tous les champs.';
             errDiv.style.display = 'block';
             return;
@@ -1160,8 +1179,8 @@
         }
 
         try {
-            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_USER', { 
-                id: 0, prenom: prenom, nom: nom, email: email, role: 'utilisateur' 
+            var res = extraireCorps(await envoyerCommande('CHAT.INSERT_USER', {
+                id: 0, prenom: prenom, nom: nom, email: email, role: 'utilisateur', password: password
             }));
             if (res.error) {
                 errDiv.textContent = res.error;
@@ -1170,16 +1189,16 @@
             }
             succDiv.textContent = 'Compte créé avec succès ! Vous allez recevoir un email de bienvenue.';
             succDiv.style.display = 'block';
-            
+
             // Revenir au login après 2 secondes
             setTimeout(function() {
                 document.getElementById('reg-prenom').value = '';
                 document.getElementById('reg-nom').value = '';
                 document.getElementById('reg-email').value = '';
+                document.getElementById('reg-password').value = '';
                 document.getElementById('login-email').value = email;
                 afficherLogin();
             }, 2500);
-
         } catch(e) {
             errDiv.textContent = 'Erreur : ' + e.message;
             errDiv.style.display = 'block';
