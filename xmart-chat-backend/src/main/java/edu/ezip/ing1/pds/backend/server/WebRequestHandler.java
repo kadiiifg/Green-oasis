@@ -11,53 +11,48 @@ import java.security.MessageDigest;
 import java.util.Base64;
 
 public class WebRequestHandler {
-
     private final Socket socket;
     private final BackendServer backend;
     private final ObjectMapper mapper = new ObjectMapper();
-    private final int premierOctet; // premier octet déjà lu par BackendServer
+    private final int firstByte;
 
-    public WebRequestHandler(Socket socket, BackendServer backend, int premierOctet) {
-        this.socket       = socket;
-        this.backend      = backend;
-        this.premierOctet = premierOctet;
+    public WebRequestHandler(Socket socket, BackendServer backend, int firstByte) {
+        this.socket = socket;
+        this.backend = backend;
+        this.firstByte = firstByte;
     }
 
     public void handle() {
         try {
-            InputStream  in  = socket.getInputStream();
+            InputStream in = socket.getInputStream();
             OutputStream out = socket.getOutputStream();
 
             doHandshake(in, out);
-            System.out.println("[WS] Handshake OK avec " + socket.getInetAddress());
+            System.out.println("[WS] Handshake OK with " + socket.getInetAddress());
 
             while (true) {
-                String messageJson = readTextFrame(in);
-                System.out.println("[WS] Message recu : " + messageJson);
+                String message = readTextFrame(in);
+                System.out.println("[WS] Message received: " + message);
 
-                Request request   = mapper.readValue(messageJson, Request.class);
-                // On délègue à BackendServer — pas de duplication de logique
-                Response response = backend.traiterCommande(request);
+                Request request = mapper.readValue(message, Request.class);
+                Response response = backend.processCommand(request);
 
-                String reponseJson = mapper.writeValueAsString(response);
-                sendTextFrame(out, reponseJson.getBytes(StandardCharsets.UTF_8));
-                System.out.println("[WS] Reponse envoyee : " + reponseJson);
+                String jsonResponse = mapper.writeValueAsString(response);
+                sendTextFrame(out, jsonResponse.getBytes(StandardCharsets.UTF_8));
+                System.out.println("[WS] Response sent: " + jsonResponse);
             }
-
         } catch (EOFException e) {
-            System.out.println("[WS] Client deconnecte : " + socket.getInetAddress());
+            System.out.println("[WS] Client disconnected: " + socket.getInetAddress());
         } catch (Exception e) {
-            System.err.println("[WS] Erreur : " + e.getMessage());
+            System.err.println("[WS] Error: " + e.getMessage());
         } finally {
             try { socket.close(); } catch (IOException ignored) {}
         }
     }
 
-    // IA generated code — WebSocket handshake RFC 6455
     private void doHandshake(InputStream in, OutputStream out) throws Exception {
-        // On remet le 'G' déjà lu, puis on lit le reste des headers HTTP
         PushbackInputStream pis = new PushbackInputStream(in);
-        pis.unread(premierOctet);
+        pis.unread(firstByte);
 
         BufferedReader reader = new BufferedReader(new InputStreamReader(pis));
         String line;
@@ -83,19 +78,18 @@ public class WebRequestHandler {
         out.flush();
     }
 
-    // IA generated code — lecture frame WebSocket texte (RFC 6455)
     private String readTextFrame(InputStream in) throws IOException {
         int b1 = in.read();
         int b2 = in.read();
         if (b1 == -1 || b2 == -1) throw new EOFException();
-        if ((b1 & 0x0F) == 0x8) throw new EOFException(); // CLOSE frame
+        if ((b1 & 0x0F) == 0x8) throw new EOFException();
 
         int length = b2 & 0x7F;
         if (length == 126) {
             length = (in.read() << 8) | in.read();
         }
 
-        byte[] mask    = new byte[4];
+        byte[] mask = new byte[4];
         in.read(mask);
         byte[] payload = in.readNBytes(length);
         for (int i = 0; i < payload.length; i++) {
@@ -105,9 +99,8 @@ public class WebRequestHandler {
         return new String(payload, StandardCharsets.UTF_8);
     }
 
-    // IA generated code — envoi frame WebSocket texte (RFC 6455)
     private void sendTextFrame(OutputStream out, byte[] payload) throws IOException {
-        out.write(0x81); // FIN=1 + opcode TEXT=1
+        out.write(0x81);
         if (payload.length <= 125) {
             out.write(payload.length);
         } else {
