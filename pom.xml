@@ -5,14 +5,18 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>edu.ezip.ing1.pds</groupId>
-    <artifactId>smart-chat-by-ezip</artifactId>
-    <packaging>pom</packaging>
+    <artifactId>green-oasis</artifactId>
     <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
 
     <modules>
-        <module>xmart-chat-business-dto</module>
         <module>xmart-chat-backend</module>
-        <module>xmart-chat-cli</module>
     </modules>
+
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
 
 </project>
