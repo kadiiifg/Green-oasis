@@ -1,127 +1,107 @@
-/* Green Oasis – distinctive front‑end styling */
-:root {
-  /* Palette */
-  --c-bg-primary: #2c5f2d;   /* terre profonde */
-  --c-bg-card:    #ffffff;   /* cartes */
-  --c-accent:    #a4c639;   /* vert frais – hover */
-  --c-cta:       #f5e6a9;   /* jaune miel – bouton principal */
-  --c-cta-text:  #2c5f2d;   /* texte du CTA */
-  --c-alert:     #c62828;   /* rouge alertes */
-  --c-success:   #2e7d32;   /* vert succès */
-  --c-border:    #8c6d54;   /* écorce – séparateurs */
-  --c-text-light:#ffffff;   /* texte sur fond sombre */
-  --c-text-dark: #2c5f2d;   /* texte sur fond clair */
-
-  /* Typography */
-  --font-display: 'Playfair Display', serif;  /* titres */
-  --font-body:    'Inter', sans-serif;      /* corps */
-  --font-mono:    'Space Mono', monospace; /* utilitaire */
-}
-
-/* ── Base ─────────────────────────────────────── */
-html, body { height: 100%; }
 body {
-  margin: 0;
-  font-family: var(--font-body);
-  background: var(--c-bg-primary);
-  color: var(--c-text-light);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f0f0f0;
 }
 
-/* ── Navbar ─────────────────────────────────── */
 .navbar {
-  background: var(--c-bg-primary);
-  color: var(--c-text-light);
+    background: #2e7d32;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-/* ── Login / Register Boxes ─────────────────── */
-#login, #login .login-box {
-  background: var(--c-bg-primary);
-}
-.login-box {
-  background: var(--c-bg-card);
-  color: var(--c-text-dark);
-  border-radius: 10px;
-}
-.login-box h1 {
-  color: var(--c-success);
+.content {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
 }
 
-/* ── Buttons – signature leaf animation ─────── */
-button {
-  font-family: var(--font-body);
-  cursor: pointer;
-  border: none;
-  border-radius: 6px;
-  padding: 0.8rem 1rem;
-  transition: transform .12s ease, background .12s ease;
+.parcelle-card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid #2e7d32;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
 }
 
-.leaf {
-  background: var(--c-cta);
-  color: var(--c-cta-text);
-}
-.leaf:hover {
-  transform: translateY(-2px);
-}
-.leaf::after {
-  content: '';
-  position: absolute;
-  right: .5rem;
-  bottom: .5rem;
-  width: 12px;
-  height: 12px;
-  background: url('data:image/svg+xml,<svg viewBox="0 0 24 24" fill="%23a4c639"><path d="M12 2C8 6 6 12 12 22c6-10 4-16 0-20z"/></svg>') no-repeat center;
-  background-size: contain;
-  opacity: 0;
-  transform: scale(0);
-  transition: opacity .2s, transform .2s;
-}
-.leaf:hover::after {
-  opacity: 1;
-  transform: scale(1);
+.parcelle-card button {
+    margin-right: 8px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
 }
 
-/* ── Cards ─────────────────────────────────────── */
-.card {
-  background: var(--c-bg-card);
-  border-left: 4px solid var(--c-accent);
-  border-radius: 8px;
-  padding: 1rem;
-  box-shadow: 0 1px 4px rgba(0,0,0,.1);
-  transition: box-shadow .12s ease, transform .12s ease;
-}
-.card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
-  transform: translateY(-2px);
+#login-screen, #register-screen {
+    max-width: 400px;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
 }
 
-/* ── Stats (dashboard numbers) ───────────────── */
-.stat {
-  background: var(--c-bg-card);
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
-  box-shadow: 0 1px 4px rgba(0,0,0,.1);
-}
-.stat .chiffre { color: var(--c-success); font-weight: bold; }
-
-/* ── Tables ─────────────────────────────────────── */
-.tableau-wrap {
-  background: var(--c-bg-card);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(0,0,0,.1);
+#login-screen input, #register-screen input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
 }
 
-table { width: 100%; border-collapse: collapse; }
-th { background: #e3f2fd; color: #1565c0; padding: .6rem .8rem; }
+#login-screen button, #register-screen button {
+    width: 100%;
+    padding: 10px;
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
 
-td { padding: .6rem .8rem; border-bottom: 1px solid #f0f0f0; }
+#login-screen button:hover, #register-screen button:hover {
+    background: #1b5e20;
+}
 
-/* ── Reduced‑motion respect ───────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0s !important;
-    transition-duration: 0s !important;
-  }
+#create-parcelle {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+#create-parcelle input {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+#create-parcelle button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+#create-parcelle button:first-of-type {
+    background: #2e7d32;
+    color: white;
+}
+
+#create-parcelle button:last-of-type {
+    background: #ccc;
 }
