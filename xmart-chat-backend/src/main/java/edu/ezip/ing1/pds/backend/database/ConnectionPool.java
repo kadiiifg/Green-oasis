@@ -6,44 +6,44 @@ import java.sql.SQLException;
 import java.util.LinkedList;
 
 public class ConnectionPool {
-    private LinkedList<Connection> libres  = new LinkedList<>();
-    private LinkedList<Connection> enCours = new LinkedList<>();
+    private LinkedList<Connection> free = new LinkedList<>();
+    private LinkedList<Connection> used = new LinkedList<>();
 
-    public ConnectionPool(String url, String user, String password, int taille) {
-        System.out.println("Initialisation du pool de connexions JDBC...");
-        for (int i = 0; i < taille; i++) {
+    public ConnectionPool(String url, String user, String password, int size) {
+        System.out.println("Initializing connection pool...");
+        for (int i = 0; i < size; i++) {
             try {
                 Connection conn = DriverManager.getConnection(url, user, password);
-                libres.add(conn);
+                free.add(conn);
             } catch (SQLException e) {
-                System.err.println("Erreur creation connexion : " + e.getMessage());
+                System.err.println("Error creating connection: " + e.getMessage());
             }
         }
-        System.out.println("Pool initialise avec " + libres.size() + " connexions");
+        System.out.println("Pool initialized with " + free.size() + " connections");
     }
 
     public synchronized Connection getConnection() {
-        if (libres.isEmpty()) {
-            System.err.println("Aucune connexion disponible !");
+        if (free.isEmpty()) {
+            System.err.println("No free connection available!");
             return null;
         }
-        Connection conn = libres.removeFirst();
-        enCours.add(conn);
+        Connection conn = free.removeFirst();
+        used.add(conn);
         return conn;
     }
 
     public synchronized void releaseConnection(Connection conn) {
         if (conn != null) {
-            enCours.remove(conn);
-            libres.add(conn);
+            used.remove(conn);
+            free.add(conn);
         }
     }
 
-    public synchronized void fermerTout() {
-        for (Connection conn : libres)  try { conn.close(); } catch (SQLException ignored) {}
-        for (Connection conn : enCours) try { conn.close(); } catch (SQLException ignored) {}
-        System.out.println("Toutes les connexions fermees.");
+    public synchronized void closeAll() {
+        for (Connection conn : free) try { conn.close(); } catch (SQLException ignored) {}
+        for (Connection conn : used) try { conn.close(); } catch (SQLException ignored) {}
+        System.out.println("All connections closed.");
     }
 
-    public synchronized int getNbLibres() { return libres.size(); }
+    public synchronized int getAvailableCount() { return free.size(); }
 }

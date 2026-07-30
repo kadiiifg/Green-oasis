@@ -5,7 +5,7 @@ import java.sql.Connection;
 public class DataSource {
     private static ConnectionPool pool;
 
-    public static void initialiser() {
+    public static void initialize() {
         DatabaseConfig config = DatabaseConfig.getInstance();
         pool = new ConnectionPool(
             config.getUrl(),
@@ -15,8 +15,19 @@ public class DataSource {
         );
     }
 
-    public static Connection getConnection()              { return pool.getConnection(); }
-    public static void releaseConnection(Connection conn) { pool.releaseConnection(conn); }
-    public static void fermerTout()                       { if (pool != null) pool.fermerTout(); }
-    public static int  getNbConnexionsLibres()            { return pool != null ? pool.getNbLibres() : 0; }
+    public static Connection getConnection() {
+        return pool.getConnection();
+    }
+
+    public static void releaseConnection(Connection conn) {
+        pool.releaseConnection(conn);
+    }
+
+    public static void closeAll() {
+        if (pool != null) pool.closeAll();
+    }
+
+    public static int getAvailableConnections() {
+        return pool != null ? pool.getAvailableCount() : 0;
+    }
 }

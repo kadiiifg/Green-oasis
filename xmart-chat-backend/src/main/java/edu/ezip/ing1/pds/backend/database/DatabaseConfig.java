@@ -16,13 +16,13 @@ public class DatabaseConfig {
             InputStream input = getClass().getClassLoader()
                 .getResourceAsStream("database.properties");
             props.load(input);
-            this.url      = props.getProperty("db.url");
-            this.user     = props.getProperty("db.user");
+            this.url = props.getProperty("db.url");
+            this.user = props.getProperty("db.user");
             this.password = props.getProperty("db.password");
             this.poolSize = Integer.parseInt(props.getProperty("db.pool.size", "5"));
             Class.forName(props.getProperty("db.driver"));
         } catch (Exception e) {
-            throw new RuntimeException("Erreur chargement database.properties : " + e.getMessage());
+            throw new RuntimeException("Error loading database.properties: " + e.getMessage());
         }
     }
 
@@ -33,8 +33,8 @@ public class DatabaseConfig {
         return instance;
     }
 
-    public String getUrl()      { return url; }
-    public String getUser()     { return user; }
+    public String getUrl() { return url; }
+    public String getUser() { return user; }
     public String getPassword() { return password; }
-    public int    getPoolSize() { return poolSize; }
+    public int getPoolSize() { return poolSize; }
 }
